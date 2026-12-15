@@ -41,6 +41,7 @@ body.mode-play .mhead button.mico{display:none!important}
 .cell.b{border-left:2.5px dotted var(--beat)}
 body.is-playing .cell.b{border-left-color:transparent}
 body.is-playing #score .beat-line{display:none}
+body.mode-play #score .beat-line,body.mode-play #score .sub-line,body.practice #score .beat-line,body.practice #score .sub-line{display:none}
 .cell.q{border-left:1px dotted var(--line)}
 body.is-playing .cell.q,body.hide-sub .cell.q{border-left-color:transparent}
 body.is-playing #score .sub-line,body.hide-sub #score .sub-line{display:none}
@@ -71,7 +72,7 @@ body:not(.mode-edit) #score .beat-count{display:none}
 .help p{margin:0 0 8px;font-size:.88rem;color:var(--mute);line-height:1.6}.help b{color:var(--ink)}
 .msg{font-size:.85rem;color:var(--acc);min-height:1.3em;margin:6px 0 0}
 body.mode-play .edit-only:not(.play-keep){display:none!important}
-@media print{.bar,button{display:none}.cell.q{border-left-color:transparent}#score .sub-line,#score .beat-count{display:none}}
+@media print{.bar,.menu,.sub,button{display:none}.cell.q{border-left-color:transparent}#score .sub-line,#score .beat-count{display:none}}
 .tempo-panel{margin-bottom:12px}
 .tempo-panel .tr-head{flex-direction:row;align-items:center;gap:8px;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
 .tempo-panel input[type=checkbox]{width:auto;padding:0;accent-color:var(--acc)}
@@ -79,29 +80,32 @@ body.mode-play .edit-only:not(.play-keep){display:none!important}
 .tr-fields[hidden]{display:none}
 .tr-fields input[type=number]{width:84px}
 .tr-fields .tr-chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:.85rem;padding-bottom:8px}
+.menu{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+body .menu button.menu-btn{flex:1 1 0;min-width:72px;padding:10px 14px;font-weight:700}
+body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.tr-row .tr-chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:.85rem;padding-bottom:8px}
+.sub{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:14px}
+.sub[hidden]{display:none}
+.mhead button.mico.danger{border-color:var(--acc);color:var(--acc);font-weight:700}
 .tr-status{margin:8px 0 0;font-size:.85rem;color:var(--mute)}
 .tr-status.run{color:var(--acc);font-weight:700}
 .tr-status:empty{display:none}
 @media print{.tempo-panel{display:none}}
 </style></head><body class="hide-sub mode-play">
 <main>
-<h1>드럼 악보 노트</h1>
-<div class="bar">
-<button id="play">▶ 재생</button>
-<label class="edit-only play-keep play-mode-ctrl">템포(BPM)<input type="number" id="bpm" min="40" max="240" value="100"></label>
-<label class="edit-only play-keep play-mode-ctrl">재생방식<select id="playview"><option value="1">1마디 보기</option><option value="2">2마디 보기</option><option value="3">3마디 보기</option><option value="4">4마디 보기</option></select></label>
-<button id="editb">수정</button>
-<label class="edit-only">악보 제목<input type="text" id="title" value="새 비트"></label>
-<label class="edit-only">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid">격자 방식</option></select></label>
-<label class="edit-only">음표 단위<select id="res"><option value="4">4비트 (4분음표)</option><option value="8">8비트 (8분음표)</option><option value="16" selected="">16비트 (16분음표)</option></select></label>
-<label class="edit-only">마디 수<select id="meas"></select></label>
-<button class="edit-only" id="newb">새 악보</button>
-<label>저장 방식<select id="savem"><option value="html">HTML 저장</option><option value="pdf">PDF 저장</option></select></label>
-<button id="saveb">저장</button>
-<button id="htmlb" hidden>HTML 저장</button><button id="pdfb" hidden>PDF 저장</button>
-</div>
+
+<nav class="menu" id="menu">
+<button type="button" class="menu-btn on" data-menu="practice">연습</button>
+<button type="button" class="menu-btn" data-menu="edit">악보 만들기</button>
+</nav>
 <section class="panel tempo-panel" id="tempo">
-<label class="tr-head"><input type="checkbox" id="tr-on"> 템포 연습 (반복할 때마다 BPM 자동 상승)</label>
+<div class="tr-row">
+<button id="play">▶ 시작</button>
+<label class="edit-only play-keep play-mode-ctrl">템포(BPM)<input type="number" id="bpm" min="40" max="240" value="100"></label>
+<label class="edit-only play-keep play-mode-ctrl">마디보기<select id="playview"><option value="1">1마디 보기</option><option value="2">2마디 보기</option><option value="3">3마디 보기</option><option value="4">4마디 보기</option></select></label>
+<label class="tr-chk"><input type="checkbox" id="tr-on"> BPM 자동 상승</label>
+</div>
 <div class="tr-fields" id="tr-fields" hidden>
 <label>시작 BPM<input type="number" id="tr-from" min="40" max="240" value="60"></label>
 <label>목표 BPM<input type="number" id="tr-to" min="40" max="240" value="100"></label>
@@ -113,16 +117,24 @@ body.mode-play .edit-only:not(.play-keep){display:none!important}
 </div>
 <p class="tr-status" id="tr-status"></p>
 </section>
+<div class="sub" id="sub-edit" hidden>
+<label class="edit-only">악보 제목<input type="text" id="title" value="새 비트"></label>
+<label class="edit-only">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid" selected>격자 방식</option></select></label>
+<label class="edit-only">음표 단위<select id="res"><option value="4">4비트 (4분음표)</option><option value="8">8비트 (8분음표)</option><option value="16" selected="">16비트 (16분음표)</option></select></label>
+<label id="savel">저장 방식<select id="savem"><option value="html">HTML 저장</option><option value="pdf">PDF 저장</option></select></label>
+<button id="saveb">저장하기</button>
+<button id="htmlb" hidden>HTML 저장</button><button id="pdfb" hidden>PDF 저장</button>
+</div>
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
 <section class="panel help edit-only"><h2>사용 방법</h2>
-<p><b>모드 전환</b> 기본값은 재생 모드로 시작하며, 템포와 재생방식이 파란색으로 표시됩니다. <b>수정</b>을 누르면 수정 모드로 전환되어 모든 편집 기능을 사용할 수 있습니다.</p>
+<p><b>메뉴</b> 맨 위의 <b>연습 · 악보 만들기</b> 메뉴를 누르면 그 아래에 해당 하부 메뉴가 나타납니다. 처음에는 연습 메뉴로 시작하며, ▶ 시작/■ 정지, 템포(BPM), 마디 보기를 선택할 수 있고 ‘BPM 자동 상승’을 켜면 반복할 때마다 템포가 올라가는 템포 연습을 할 수 있습니다. <b>악보 만들기</b> 메뉴에서는 제목·편집 방식·음표 단위와 HTML·PDF 저장을 사용합니다.</p>
 <p><b>격자 방식</b> 칸을 눌러 음표를 넣고 빼세요. 하이햇 칸을 누를 때마다 <b>하이햇 → 오픈하이햇 → 지움</b> 순서로 바뀌며, 스네어 칸을 누를 때마다 <b>스네어 정박 → 사이드스틱(◇) → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 4/4 박자이고, 음표 단위를 4비트·8비트·16비트로 바꿔 가며 그릴 수 있습니다. 4비트나 8비트로 바꾸면 그 단위에 맞지 않는 음표는 지워집니다.</p>
 <p><b>악보 방식</b> 위에서 ‘악보 방식’을 고르면 악보에서 음표가 들어갈 자리를 눌러 음표를 넣고 뺄 수 있습니다. 스네어 자리를 누를 때마다 <b>스네어 정박 → 사이드스틱 → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 하이햇 자리는 누를 때마다 하이햇, 오픈햇, 지움 순서로 바뀝니다. 쉼표는 음표가 없는 자리에 자동으로 나타납니다.</p>
-<p><b>마디 편집</b> 먼저 <b>수정</b>을 누르세요. 재생 모드에서는 복사·붙여넣기·추가·삭제·반복 버튼이 숨겨지며, 수정 모드에서 각 마디 상단의 아이콘으로 복사, 붙여넣기, 빈 마디 추가, 삭제, 반복을 할 수 있습니다. <b>반복</b> 버튼을 <b>한 번 클릭</b>하면 해당 마디가 반복 선택되고, 선택된 상태에서 <b>한 번 더 클릭</b>하면 선택 해제됩니다. 붙여넣기는 해당 마디 바로 뒤에 삽입됩니다. 마디는 최대 32개까지 둘 수 있습니다.</p>
-<p><b>재생과 반복</b> 템포(BPM)를 정하고 재생하면 연주 위치가 표시됩니다. 재생 모드에서는 반복 선택된 마디만 재생방식 단위로 표시되며(반복 선택이 없으면 전체 마디를 재생방식 단위로 표시), 반복 버튼으로 고른 마디들만 반복해서 연주합니다.</p>
-<p><b>저장</b> 저장 방식을 ‘HTML 저장’으로 고르고 저장을 누르면 편집·재생 기능이 모두 들어 있는 파일을 만들어, 저장한 파일을 브라우저에서 열어 계속 편집할 수 있습니다. ‘PDF 저장’을 고르고 저장을 처음 누르면 PDF를 만들고, 준비된 뒤 한 번 더 누르면 저장합니다. 저장을 누르면 크롬과 엣지에서는 저장할 폴더와 파일 이름을 고르는 창이 뜹니다. 아이폰에서는 공유 화면이 열리니 ‘파일에 저장’에서 폴더를 고르세요. 맥 사파리는 폴더 선택 창을 지원하지 않아 다운로드 폴더에 저장되며, 사파리 설정의 일반에서 ‘파일 다운로드 위치’를 ‘항상 확인’으로 바꾸면 매번 폴더를 고를 수 있습니다. 파일 이름에는 저장한 날짜와 시각이 붙습니다.</p>
+<p><b>마디 편집</b> 먼저 <b>악보 만들기</b> 메뉴를 누르세요. 연습 모드에서는 복사·붙여넣기·추가·삭제·반복 버튼이 숨겨지며, 편집 모드에서 각 마디 상단의 아이콘으로 복사, 붙여넣기, 빈 마디 추가, 삭제, 반복을 할 수 있습니다. <b>반복</b> 버튼을 <b>한 번 클릭</b>하면 해당 마디가 반복 선택되고, 선택된 상태에서 <b>한 번 더 클릭</b>하면 선택 해제됩니다. 붙여넣기는 해당 마디 바로 뒤에 삽입됩니다. 마디는 최대 32개까지 둘 수 있습니다.</p>
+<p><b>연주와 반복</b> 템포(BPM)를 정하고 연주하면 연주 위치가 표시됩니다. 연습 모드에서는 반복 선택된 마디만 마디 보기 단위로 표시되며(반복 선택이 없으면 전체 마디를 마디 보기 단위로 표시), 반복 버튼으로 고른 마디들만 반복해서 연주합니다.</p>
+<p><b>저장</b> <b>악보 만들기</b> 메뉴에서 저장 방식을 ‘HTML 저장’으로 고르고 저장하기를 누르면 편집·연주 기능이 모두 들어 있는 파일을 만들어, 저장한 파일을 브라우저에서 열어 계속 편집할 수 있습니다. ‘PDF 저장’을 고르고 저장하기를 누르면 PDF를 만들어 바로 저장합니다. 저장하기를 누르면 크롬과 엣지에서는 저장할 폴더와 파일 이름을 고르는 창이 뜹니다. 아이폰에서는 공유 화면이 열리니 ‘파일에 저장’에서 폴더를 고르세요. 맥 사파리는 폴더 선택 창을 지원하지 않아 다운로드 폴더에 저장되며, 사파리 설정의 일반에서 ‘파일 다운로드 위치’를 ‘항상 확인’으로 바꾸면 매번 폴더를 고를 수 있습니다. 파일 이름에는 저장한 날짜와 시각이 붙습니다.</p>
 </section>
 </main>
 <script>window.INIT={"title":"새 비트","bpm":100,"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0};</script><script id="app">
@@ -133,7 +145,7 @@ const LANES=[
 const GRID_LANES=LANES.filter(l=>l.id!=="oh");
 const STEPS=16,MAXM=32;
 let S={title:"새 비트",bpm:100,m:1,res:16,g:{}};
-let playing=false,playMode=true,timer=null,cur=0,ctx=null,nb=null,LS=1,LE=0,REP=[],playView=1,canEdit=false,MODE="score",PDFB=null,DLC=null,CLIP=null;
+let playing=false,playMode=true,timer=null,cur=0,ctx=null,nb=null,LS=1,LE=0,REP=[],playView=1,canEdit=false,MODE="grid",PDFB=null,DLC=null,CLIP=null;
 const $=id=>document.getElementById(id);
 const msg=t=>{const el=$("msg");if(el)el.textContent=t};
 function nextSnareVal(v){return (v+1)%5}
@@ -204,6 +216,7 @@ function fillRange(){
 }
 function blank(m){const n=Math.min(MAXM,Math.max(1,parseInt(m,10)||1)),g={};LANES.forEach(l=>g[l.id]=Array(n*STEPS).fill(0));return g}
 function resize(m){const old=S.g||blank(1),n=Math.min(MAXM,Math.max(1,parseInt(m,10)||1));S.m=n;S.g=blank(n);LANES.forEach(l=>{const src=Array.isArray(old[l.id])?old[l.id]:[];for(let i=0;i<Math.min(src.length,n*STEPS);i++)S.g[l.id][i]=src[i]||0})}
+let DELK=-1,DELT=null;
 function measureEndIcons(i){
  const mNum=i+1,isRep=isMeasureLoop(mNum);
  const wrap=document.createElement("span");wrap.className="mbtns";
@@ -216,7 +229,7 @@ function measureEndIcons(i){
   mk("copy","복사","이 마디를 복사",false),
   mk("pst",CLIP?CLIP.n+"마디 붙여넣기":"붙여넣기","복사한 마디를 이 마디 뒤에 붙여넣기",!CLIP||S.m>=MAXM),
   mk("add","+ 마디","이 마디 뒤에 빈 마디 추가",S.m>=MAXM),
-  mk("del","삭제","이 마디 삭제",S.m<=1),
+  mk("del",DELK===i?"삭제 확인":"삭제",DELK===i?"한 번 더 누르면 이 마디가 삭제됩니다":"이 마디 삭제",S.m<=1,DELK===i?"danger":""),
   mk("rep","반복",isRep?"클릭하여 이 마디 반복 해제":"클릭하여 이 마디 반복 선택",false,"rep"+(isRep?" active":""))
  );
  return wrap;
@@ -396,7 +409,7 @@ function applyEditState(){
  else $("score").classList.toggle("ro",MODE!="score");
 }
 function stopPlaybackOnly(){
- if(playing){playing=false;clearInterval(timer);timer=null;mark(-1);$("play").textContent="▶ 재생";if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
+ if(playing){playing=false;clearInterval(timer);timer=null;mark(-1);$("play").textContent="▶ 시작";if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
 }
 function enterPlayMode(mText){
  playMode=true;canEdit=false;
@@ -413,12 +426,11 @@ function setEditMode(v,mText){
  if(mText!==undefined)msg(mText);
 }
 function toggle(){
- if(playing){stopPlaybackOnly();enterPlayMode("재생을 일시 정지했습니다. 템포나 재생방식을 조절하거나 '수정' 버튼을 누르세요.");return}
+ if(playing){stopPlaybackOnly();enterPlayMode("연주를 일시 정지했습니다. 템포나 마디 보기를 조절하거나 '악보 만들기' 메뉴를 누르세요.");return}
  trStart();
- enterPlayMode("재생 모드입니다. 템포와 재생방식만 표시되며, 다른 수정은 '수정' 버튼을 누르세요.");
+ enterPlayMode("연습 모드입니다. 템포와 마디 보기만 표시되며, 다른 편집은 '악보 만들기' 메뉴를 누르세요.");
  const steps=getPlayStepList();
  playing=true;cur=steps.length?steps[0]:0;nb=ac().currentTime+.05;trCountIn();tick();timer=setInterval(tick,40);$("play").textContent="■ 정지";applyEditState()}
-if($("editb"))$("editb").onclick=()=>{setEditMode(true,"수정 모드입니다. 모든 수정 기능을 사용할 수 있습니다.")};
 function applyLoopChange(mText){
  const wasPlaying=playing,steps=getPlayStepList();
  if(wasPlaying){clearInterval(timer);playing=false}
@@ -430,15 +442,12 @@ $("playview").onchange=()=>{
  if(!canEdit&&!playMode)return;
  playView=[1,2,3,4].includes(+$("playview").value)?+$("playview").value:1;
  score();
- msg("재생방식을 "+playView+"마디 보기로 설정했습니다.");
+ msg("마디 보기를 "+playView+"마디로 설정했습니다.");
 };
 function sync(){S.title=($("title")&&$("title").value.trim())||"제목 없음";S.bpm=Math.min(240,Math.max(40,+($("bpm")&&$("bpm").value)||100))}
-const ms=$("meas");if(ms){for(let i=1;i<=MAXM;i++){const o=document.createElement("option");o.value=String(i);o.textContent=i+"마디";ms.appendChild(o)}}
-ms.onchange=()=>{if(!canEdit)return;resize(+ms.value);render()};
 $("bpm").oninput=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();score()};$("title").oninput=()=>{if(!canEdit)return;sync();score()};
 $("bpm").onchange=()=>{if(TR.run){$("bpm").value=S.bpm;return}if(!canEdit&&!playMode)return;sync();$("bpm").value=S.bpm;score()};$("title").onchange=()=>{if(!canEdit)return;sync();score()};
 $("play").onclick=()=>{sync();toggle()};
-$("newb").onclick=()=>{if(!canEdit)return;stopPlaybackOnly();REP=[];S={title:"새 비트",bpm:100,m:1,res:S.res,g:blank(1)};render();msg("빈 악보를 열었습니다.")};
 $("res").onchange=()=>{if(!canEdit)return;const r=+$("res").value,k=STEPS/r;let lost=0;LANES.forEach(l=>S.g[l.id].forEach((v,i)=>{if(v&&i%k){S.g[l.id][i]=0;lost++}}));S.res=r;render();msg(lost?r+"비트 칸에 맞지 않는 음표 "+lost+"개를 지웠습니다.":"")};
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const POS={cr:-3.5,rd:0,hh:-1,oh:-1,t1:1,t2:2,sn:3,ft:5,kd:7};
@@ -470,8 +479,8 @@ function svgNoteGlyph(l,v,x,y,dataAttr){
 function renderSingleMeasureSVG(mIdx,opt){
  const hideSub=Boolean(opt&&opt.hideSub);
  const includeHeader=Boolean(opt&&opt.includeHeader);
- const kq=STEPS/S.res,H=4,pad=58,sw=26,W=pad+STEPS*sw+26,HT=includeHeader?152:104,y0=includeHeader?92:44;
- const beatY=includeHeader?50:(y0-24);
+ const kq=STEPS/S.res,H=4,pad=58,sw=26,W=pad+STEPS*sw+26,HT=includeHeader?152:124,y0=includeHeader?92:64;
+ const beatY=includeHeader?50:(y0-44);
  let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+HT+'" width="'+W+'" height="'+HT+'" font-family="Noto Sans KR,sans-serif"><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
  if(includeHeader){
   o+='<text x="'+W/2+'" y="26" text-anchor="middle" font-size="18" font-weight="700" stroke="none">'+esc(S.title)+'</text><text x="16" y="48" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
@@ -480,9 +489,34 @@ function renderSingleMeasureSVG(mIdx,opt){
   const by=dir<0?Math.min(...it.map(a=>a.top))-26:Math.max(...it.map(a=>a.bot))+26;
   it.forEach(a=>{const sx=a.x+dir*-5;s+='<line x1="'+sx+'" y1="'+(dir<0?a.bot:a.top)+'" x2="'+sx+'" y2="'+by+'" stroke-width="1.2"/>'});
   const sx=a=>a.x+dir*-5,bh=dir<0?by:by-3,b2=dir<0?by+5:by-8;
-  if(it.length>1){s+='<rect x="'+sx(it[0])+'" y="'+bh+'" width="'+(sx(it[it.length-1])-sx(it[0]))+'" height="3" stroke="none"/>';
-   for(let i=1;i<it.length;i++)if(it[i].t-it[i-1].t==1)s+='<rect x="'+sx(it[i-1])+'" y="'+b2+'" width="'+(sx(it[i])-sx(it[i-1]))+'" height="3" stroke="none"/>'}
-  else{const a=it[0],q=a.t%4;if(q){const n=q==2?1:2;for(let k=0;k<n;k++){s+='<path d="M'+sx(a)+' '+(by+(dir<0?k*5:-k*5))+' q8 '+(dir<0?6:-6)+' 5 '+(dir<0?14:-14)+'" fill="none" stroke-width="1.6"/>'}}}
+  // 한 박 안에서 다음 음표까지의 간격으로 음가를 계산합니다.
+  // 위치 0,1만 남으면 1은 16분음표(1칸), e는 점8분음표(3칸)입니다.
+  const duration=it.map((a,i)=>{
+   const beatEnd=Math.floor(a.t/4)*4+4;
+   const next=it[i+1];
+   return Math.min(4, (next && Math.floor(next.t/4)===Math.floor(a.t/4)) ? next.t-a.t : beatEnd-a.t);
+  });
+  if(it.length===1){
+   const flags=duration[0]===1?2:(duration[0]===2||duration[0]===3?1:0),a=it[0];
+   for(let k=0;k<flags;k++)s+='<path d="M'+sx(a)+' '+(by+(dir<0?k*5:-k*5))+' q8 '+(dir<0?6:-6)+' 5 '+(dir<0?14:-14)+'" fill="none" stroke-width="1.6"/>';
+   if(duration[0]===3)s+='<circle cx="'+(a.x+9)+'" cy="'+((a.top+a.bot)/2)+'" r="1.7" stroke="none"/>';
+  }else{
+   // 기본 빔은 연결하고, 16분음표에는 보조 빔, 점8분음표에는 점을 표시합니다.
+   s+='<rect x="'+sx(it[0])+'" y="'+bh+'" width="'+(sx(it[it.length-1])-sx(it[0]))+'" height="3" stroke="none"/>';
+   const paired=new Set();
+   for(let j=0;j<it.length-1;j++)if(duration[j]===1&&duration[j+1]===1){
+    s+='<rect x="'+sx(it[j])+'" y="'+b2+'" width="'+(sx(it[j+1])-sx(it[j]))+'" height="3" stroke="none"/>';
+    paired.add(j);paired.add(j+1);
+   }
+   for(let j=0;j<it.length;j++)if(duration[j]===1&&!paired.has(j)){
+    const toward=j<it.length-1?it[j+1]:it[j-1],x1=sx(it[j]),x2=sx(toward);
+    const w=Math.max(5,Math.abs(x2-x1)*.45);
+    s+='<rect x="'+(x2>x1?x1:x1-w)+'" y="'+b2+'" width="'+w+'" height="3" stroke="none"/>';
+   }
+   for(let j=0;j<it.length;j++)if(duration[j]===3){
+    const a=it[j];s+='<circle cx="'+(a.x+9)+'" cy="'+((a.top+a.bot)/2)+'" r="1.7" stroke="none"/>';
+   }
+  }
   return s};
  const rest=(x,y,n)=>{if(n==4)return'<path d="M'+(x-2)+' '+(y-10)+' L'+(x+3)+' '+(y-4)+' L'+(x-3)+' '+(y+2)+' L'+(x+2)+' '+(y+8)+' Q'+(x-4)+' '+(y+7)+' '+(x-2)+' '+(y+13)+'" fill="none" stroke-width="2"/>';
   let s='<circle cx="'+(x-2)+'" cy="'+(y-4)+'" r="2" stroke="none"/>';if(n==1)s+='<circle cx="'+(x-4)+'" cy="'+(y+1)+'" r="2" stroke="none"/>';
@@ -495,7 +529,7 @@ function renderSingleMeasureSVG(mIdx,opt){
  const up=[],dn=[];
  for(let t=0;t<STEPS;t++){const i=mIdx*STEPS+t,hs=[];o+='<rect class="ph" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+sw+'" height="98" fill="#f3c14a" opacity="0" stroke="none"/>';
   if(t%kq==0){
-   const q=t%4,lbl=q==0?(Math.floor(t/4)+1):(S.res==16&&q%2?(q==1?"e":"a"):"&");
+   const q=t%4,lbl=q==0?(Math.floor(t/4)+1):(S.res==16&&q%2?(q==1?"e":"a"):"&amp;");
    o+='<text class="beat-count" x="'+X(t)+'" y="'+beatY+'" text-anchor="middle" font-size="12" font-weight="'+(q==0?"700":"400")+'" fill="'+(q==0?"#1c2b3a":"#6a7a89")+'" stroke="none">'+lbl+'</text>';
    o+='<rect class="cl" data-i="'+i+'" x="'+(X(t)-sw/2)+'" y="'+(y0-38)+'" width="'+(kq*sw)+'" height="98" fill="#fff" opacity="0" stroke="none"/>';
    if(t>0){const bt=t%4==0,bx=X(t)-sw/2,ln=(xx,c,w,da,cls)=>'<line class="'+(cls||'')+'" x1="'+xx+'" y1="'+(y0-18)+'" x2="'+xx+'" y2="'+(y0+44)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+da+'"/>';o+=bt?ln(bx,'#334155',2.4,'2 4','beat-line'):(!hideSub?ln(bx,'#aab6c2',.8,'2 3','sub-line'):'')}
@@ -515,8 +549,8 @@ function renderSingleMeasureSVG(mIdx,opt){
  return o+'</g></svg>';
 }
 function scoreSVG(opt){
- const hideSub=Boolean(opt&&opt.hideSub);
- const PER=2,MW=340,X0=24,H=4,SYS=138,W=X0+PER*MW+24,ns=Math.ceil(S.m/PER),HT=84+ns*SYS;
+ const hideSub=Boolean(opt&&opt.hideSub),pdfMode=Boolean(opt&&opt.pdf);
+ const PER=((opt&&opt.per)|0)||2,MW=(opt&&opt.mw)||340,X0=24,H=4,SYS=138,W=X0+PER*MW+24,ns=Math.ceil(S.m/PER),HT=84+ns*SYS;
  const kq=STEPS/S.res;
  let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+HT+'" width="'+W+'" height="'+HT+'" font-family="Noto Sans KR,sans-serif"><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
  o+='<text x="'+W/2+'" y="30" text-anchor="middle" font-size="20" font-weight="700" stroke="none">'+esc(S.title)+'</text><text x="'+X0+'" y="56" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
@@ -524,9 +558,34 @@ function scoreSVG(opt){
   const by=dir<0?Math.min(...it.map(a=>a.top))-26:Math.max(...it.map(a=>a.bot))+26;
   it.forEach(a=>{const sx=a.x+dir*-5;s+='<line x1="'+sx+'" y1="'+(dir<0?a.bot:a.top)+'" x2="'+sx+'" y2="'+by+'" stroke-width="1.2"/>'});
   const sx=a=>a.x+dir*-5,bh=dir<0?by:by-3,b2=dir<0?by+5:by-8;
-  if(it.length>1){s+='<rect x="'+sx(it[0])+'" y="'+bh+'" width="'+(sx(it[it.length-1])-sx(it[0]))+'" height="3" stroke="none"/>';
-   for(let i=1;i<it.length;i++)if(it[i].t-it[i-1].t==1)s+='<rect x="'+sx(it[i-1])+'" y="'+b2+'" width="'+(sx(it[i])-sx(it[i-1]))+'" height="3" stroke="none"/>'}
-  else{const a=it[0],q=a.t%4;if(q){const n=q==2?1:2;for(let k=0;k<n;k++){s+='<path d="M'+sx(a)+' '+(by+(dir<0?k*5:-k*5))+' q8 '+(dir<0?6:-6)+' 5 '+(dir<0?14:-14)+'" fill="none" stroke-width="1.6"/>'}}}
+  // 한 박 안에서 다음 음표까지의 간격으로 음가를 계산합니다.
+  // 위치 0,1만 남으면 1은 16분음표(1칸), e는 점8분음표(3칸)입니다.
+  const duration=it.map((a,i)=>{
+   const beatEnd=Math.floor(a.t/4)*4+4;
+   const next=it[i+1];
+   return Math.min(4, (next && Math.floor(next.t/4)===Math.floor(a.t/4)) ? next.t-a.t : beatEnd-a.t);
+  });
+  if(it.length===1){
+   const flags=duration[0]===1?2:(duration[0]===2||duration[0]===3?1:0),a=it[0];
+   for(let k=0;k<flags;k++)s+='<path d="M'+sx(a)+' '+(by+(dir<0?k*5:-k*5))+' q8 '+(dir<0?6:-6)+' 5 '+(dir<0?14:-14)+'" fill="none" stroke-width="1.6"/>';
+   if(duration[0]===3)s+='<circle cx="'+(a.x+9)+'" cy="'+((a.top+a.bot)/2)+'" r="1.7" stroke="none"/>';
+  }else{
+   // 기본 빔은 연결하고, 16분음표에는 보조 빔, 점8분음표에는 점을 표시합니다.
+   s+='<rect x="'+sx(it[0])+'" y="'+bh+'" width="'+(sx(it[it.length-1])-sx(it[0]))+'" height="3" stroke="none"/>';
+   const paired=new Set();
+   for(let j=0;j<it.length-1;j++)if(duration[j]===1&&duration[j+1]===1){
+    s+='<rect x="'+sx(it[j])+'" y="'+b2+'" width="'+(sx(it[j+1])-sx(it[j]))+'" height="3" stroke="none"/>';
+    paired.add(j);paired.add(j+1);
+   }
+   for(let j=0;j<it.length;j++)if(duration[j]===1&&!paired.has(j)){
+    const toward=j<it.length-1?it[j+1]:it[j-1],x1=sx(it[j]),x2=sx(toward);
+    const w=Math.max(5,Math.abs(x2-x1)*.45);
+    s+='<rect x="'+(x2>x1?x1:x1-w)+'" y="'+b2+'" width="'+w+'" height="3" stroke="none"/>';
+   }
+   for(let j=0;j<it.length;j++)if(duration[j]===3){
+    const a=it[j];s+='<circle cx="'+(a.x+9)+'" cy="'+((a.top+a.bot)/2)+'" r="1.7" stroke="none"/>';
+   }
+  }
   return s};
  const rest=(x,y,n)=>{if(n==4)return'<path d="M'+(x-2)+' '+(y-10)+' L'+(x+3)+' '+(y-4)+' L'+(x-3)+' '+(y+2)+' L'+(x+2)+' '+(y+8)+' Q'+(x-4)+' '+(y+7)+' '+(x-2)+' '+(y+13)+'" fill="none" stroke-width="2"/>';
   let s='<circle cx="'+(x-2)+'" cy="'+(y-4)+'" r="2" stroke="none"/>';if(n==1)s+='<circle cx="'+(x-4)+'" cy="'+(y+1)+'" r="2" stroke="none"/>';
@@ -542,9 +601,9 @@ function scoreSVG(opt){
    const up=[],dn=[];
    for(let t=0;t<STEPS;t++){const i=m*STEPS+t,hs=[];
     if(t%kq==0){
-     const q=t%4,lbl=q==0?(Math.floor(t/4)+1):(S.res==16&&q%2?(q==1?"e":"a"):"&");
-     o+='<text class="beat-count" x="'+X(t)+'" y="'+(sy==0?56:(y0-40))+'" text-anchor="middle" font-size="11" font-weight="'+(q==0?"700":"500")+'" fill="'+(q==0?"#1c2b3a":"#6a7a89")+'" stroke="none">'+lbl+'</text>';
-     if(t>0){const bt=t%4==0,bx=X(t)-sw/2,ln=(xx,c,w,da,cls)=>'<line class="'+(cls||'')+'" x1="'+xx+'" y1="'+(y0-20)+'" x2="'+xx+'" y2="'+(y0+46)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+da+'"/>';o+=bt?ln(bx,'#334155',2.4,'2 4','beat-line'):(!hideSub?ln(bx,'#aab6c2',.8,'2 3','sub-line'):'')}
+     const q=t%4,lbl=q==0?(Math.floor(t/4)+1):(S.res==16&&q%2?(q==1?"e":"a"):"&amp;");
+     if(!pdfMode)o+='<text class="beat-count" x="'+X(t)+'" y="'+(sy==0?56:(y0-46))+'" text-anchor="middle" font-size="11" font-weight="'+(q==0?"700":"500")+'" fill="'+(q==0?"#1c2b3a":"#6a7a89")+'" stroke="none">'+lbl+'</text>';
+     if(t>0){const bt=t%4==0,bx=X(t)-sw/2,ln=(xx,c,w,da,cls)=>'<line class="'+(cls||'')+'" x1="'+xx+'" y1="'+(y0-20)+'" x2="'+xx+'" y2="'+(y0+46)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+da+'"/>';o+=bt?(pdfMode?'':ln(bx,'#334155',2.4,'2 4','beat-line')):(!hideSub?ln(bx,'#aab6c2',.8,'2 3','sub-line'):'')}
     }
     LANES.forEach(l=>{const v=S.g[l.id][i];if(!v)return;const x=X(t),y=y0+POS[l.id]*H;
      if(l.id=="kd")dn.push({t,x,top:y,bot:y});else hs.push({t,x,y,l});
@@ -564,17 +623,36 @@ function exportHTML(){
  tmp.querySelectorAll(".cell.q").forEach(c=>c.style.borderLeftColor="transparent");
  tmp.querySelectorAll("#score .sub-line").forEach(l=>l.style.display="none");
  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>'+esc(S.title)+'</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"><style id="appcss">'+document.getElementById("appcss").textContent+'</style></head><body class="hide-sub mode-play">'+tmp.innerHTML+'<script>window.INIT='+JSON.stringify(I).replace(/</g,"\\u003c")+';<\/script><script id="app">'+js+'<\/script></body></html>'}
-async function pdfLib(){if(window.jspdf)return window.jspdf;await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});return window.jspdf}
+function buildPDF(pages,PW,PH){
+ const enc=new TextEncoder(),parts=[],off=[];let len=0;
+ const push=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
+ push("%PDF-1.4\n");push(new Uint8Array([37,226,227,207,211,10]));
+ const n=pages.length,N=2+3*n;
+ off[1]=len;push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+ off[2]=len;push("2 0 obj\n<< /Type /Pages /Count "+n+" /Kids ["+pages.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>\nendobj\n");
+ pages.forEach((g,i)=>{
+  const po=3+3*i,co=po+1,io=po+2,cs="q "+g.pw.toFixed(2)+" 0 0 "+g.ph.toFixed(2)+" 30 "+(PH-30-g.ph).toFixed(2)+" cm /Im0 Do Q";
+  off[po]=len;push(po+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+PW+" "+PH+"] /Resources << /XObject << /Im0 "+io+" 0 R >> >> /Contents "+co+" 0 R >>\nendobj\n");
+  off[co]=len;push(co+" 0 obj\n<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream\nendobj\n");
+  off[io]=len;push(io+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+g.w+" /Height "+g.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+g.jpg.length+" >>\nstream\n");push(g.jpg);push("\nendstream\nendobj\n")});
+ const xr=len;let x="xref\n0 "+(N+1)+"\n0000000000 65535 f \n";
+ for(let k=1;k<=N;k++)x+=String(off[k]).padStart(10,"0")+" 00000 n \n";
+ push(x+"trailer\n<< /Size "+(N+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"})}
 async function makePDF(){
- const svg=scoreSVG({hideSub:true}),{jsPDF}=await pdfLib(),img=new Image();
- await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
- const W=img.width,HT=img.height,ns=Math.ceil(S.m/2),k=2,c=document.createElement("canvas");c.width=W*k;c.height=HT*k;const x=c.getContext("2d");x.scale(k,k);x.drawImage(img,0,0);
- const pdf=new jsPDF({unit:"pt",format:"a4"}),sc=535/W,cap=(842-60)/sc,cut=s=>s<=0?0:(s>=ns?HT:58+s*138);
- let s0=0,first=true;
+ const PW=842,PH=595,svg=scoreSVG({hideSub:true,pdf:true,per:4,mw:260}),img=new Image();
+ await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error("악보 이미지를 불러오지 못했습니다"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+ const W=img.width,HT=img.height,ns=Math.ceil(S.m/4),k=Math.min(3,Math.sqrt(16e6/(W*HT))),c=document.createElement("canvas");
+ c.width=Math.round(W*k);c.height=Math.round(HT*k);
+ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.scale(k,k);x.drawImage(img,0,0);
+ const sc=(PW-60)/W,cap=(PH-60)/sc,cut=s=>s<=0?0:(s>=ns?HT:58+s*138),pages=[];
+ let s0=0;
  while(s0<ns){let s1=s0+1;while(s1<ns&&cut(s1+1)-cut(s0)<=cap)s1++;
-  const y0=cut(s0),h=cut(s1)-y0,pc=document.createElement("canvas");pc.width=W*k;pc.height=h*k;pc.getContext("2d").drawImage(c,0,y0*k,W*k,h*k,0,0,W*k,h*k);
-  if(!first)pdf.addPage();first=false;pdf.addImage(pc.toDataURL("image/png"),"PNG",30,30,W*sc,h*sc);s0=s1}
- return pdf.output("blob")}
+  const y0=cut(s0),h=cut(s1)-y0,pc=document.createElement("canvas");pc.width=c.width;pc.height=Math.max(1,Math.round(h*k));
+  const px=pc.getContext("2d");px.fillStyle="#fff";px.fillRect(0,0,pc.width,pc.height);px.drawImage(c,0,Math.round(y0*k),c.width,pc.height,0,0,pc.width,pc.height);
+  const b=atob(pc.toDataURL("image/jpeg",.92).split(",")[1]),jpg=new Uint8Array(b.length);for(let q=0;q<b.length;q++)jpg[q]=b.charCodeAt(q);
+  pages.push({jpg,w:pc.width,h:pc.height,pw:W*sc,ph:h*sc});s0=s1}
+ return buildPDF(pages,PW,PH)}
 function score(){
  PDFB=null;const pb=$("pdfb");if(pb)pb.textContent="PDF 저장";updSave();
  const box=$("score");if(!box)return;
@@ -671,12 +749,14 @@ function shiftRepForDelete(delMeasure1Based){
  syncRangeFromRep();
 }
 function handleMeasureClick(e){if(!canEdit)return;const t=e.target.closest("button");if(!t||t.disabled)return;const k=+t.dataset.i;
+ if(t.dataset.a!=="del"&&DELK>=0){DELK=-1;clearTimeout(DELT)}
  if(t.dataset.a=="copy"){CLIP={n:k+1};LANES.forEach(l=>CLIP[l.id]=S.g[l.id].slice(k*STEPS,k*STEPS+STEPS));render();msg((k+1)+"마디를 복사했습니다. 붙여넣을 마디의 ‘붙여넣기’ 버튼을 누르세요.");return}
  const kk=STEPS/S.res;let lost=0;const fit=()=>{lost=0;const v={};LANES.forEach(l=>{v[l.id]=(CLIP&&CLIP[l.id]||Array(STEPS).fill(0)).map((x,i)=>{if(x&&i%kk){lost++;return 0}return x})});return v};
  const note=()=>lost?" "+S.res+"비트 칸에 맞지 않는 음표 "+lost+"개는 빠졌습니다.":"";
  if(t.dataset.a=="pst"){const v=fit(),at=(k+1)*STEPS;LANES.forEach(l=>S.g[l.id].splice(at,0,...v[l.id]));S.m++;shiftRepForInsert(k+2);render();msg(CLIP.n+"마디를 "+(k+2)+"번째에 붙여넣었습니다."+note());return}
  if(t.dataset.a=="add"){const at=(k+1)*STEPS;LANES.forEach(l=>S.g[l.id].splice(at,0,...Array(STEPS).fill(0)));S.m++;shiftRepForInsert(k+2);render();msg((k+2)+"마디 자리에 빈 마디를 추가했습니다.");return}
- if(!window.confirm((k+1)+"마디를 삭제할까요? 이 마디의 음표도 함께 삭제됩니다."))return;
+ if(DELK!==k){DELK=k;clearTimeout(DELT);DELT=setTimeout(()=>{DELK=-1;render()},4000);render();msg((k+1)+"마디를 삭제하려면 4초 안에 '삭제 확인'을 한 번 더 누르세요. 음표도 함께 삭제됩니다.");return}
+ clearTimeout(DELT);DELK=-1;
  LANES.forEach(l=>S.g[l.id].splice(k*STEPS,STEPS));S.m--;const n=k+1;shiftRepForDelete(n);render();msg(n+"마디를 삭제했습니다.")}
 $("sheet").addEventListener("click",e=>{
  const mbtn=e.target.closest(".mhead button");
@@ -689,7 +769,6 @@ $("sheet").addEventListener("click",e=>{
 });
 
 (async()=>{try{DLC=window.claude?await claude.use("downloads"):null}catch(e){DLC=null}})();
-pdfLib().catch(()=>{});
 const fname=()=>S.title.replace(/[\\\/:*?"<>|\s]+/g,"_")||"drum";
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return"_"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())};
 const saver=()=>DLC||{save:async({filename,data})=>{const bl=data instanceof Blob?data:new Blob([data],{type:filename.endsWith(".html")?"text/html":"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}};
@@ -699,17 +778,30 @@ async function pickSave(nm,bl,mime,ext,ok){
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  if(ios&&navigator.canShare&&navigator.share){try{const f=new File([bl],nm,{type:mime});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg("공유 화면에서 ‘파일에 저장’을 고르면 저장할 폴더를 선택할 수 있습니다. 파일 이름: "+nm);return}}catch(e){if(e&&e.name==="AbortError"){msg("저장을 취소했습니다.");return}}}
  doSave(nm,bl,ok)}
-function updSave(){const b=$("saveb"),s=$("savem");if(b&&s)b.textContent=(s.value==="pdf"&&PDFB)?"저장 (PDF 준비됨)":"저장"}
+function updSave(){const b=$("saveb"),s=$("savem");if(b&&s)b.textContent="저장하기"}
 $("savem").onchange=updSave;
 $("saveb").onclick=()=>{($("savem").value==="pdf"?$("pdfb"):$("htmlb")).click()};
-$("htmlb").onclick=()=>{sync();const bl=new Blob([exportHTML()],{type:"text/html"});pickSave(fname()+stamp()+".html",bl,"text/html",".html","HTML로 저장했습니다. 저장한 파일을 브라우저로 열면 이 앱과 같이 편집·재생할 수 있습니다.")};
+$("htmlb").onclick=()=>{sync();const bl=new Blob([exportHTML()],{type:"text/html"});pickSave(fname()+stamp()+".html",bl,"text/html",".html","HTML로 저장했습니다. 저장한 파일을 브라우저로 열면 이 앱과 같이 편집·연주할 수 있습니다.")};
 $("pdfb").onclick=async()=>{sync();const b=$("pdfb");
- if(PDFB){const nm=fname()+stamp()+".pdf",bl=PDFB;
-  pickSave(nm,bl,"application/pdf",".pdf","PDF 악보를 저장했습니다.");return}
- b.disabled=true;msg("PDF를 만드는 중입니다…");
- try{PDFB=await makePDF();b.textContent="PDF 저장 (준비됨)";updSave();msg("PDF가 준비됐습니다. 한 번 더 눌러 저장하세요.")}catch(e){msg("PDF를 만들지 못했습니다 ("+(e&&(e.message||e.code)||"오류")+"). 인터넷 연결을 확인해 주세요.")}
- b.disabled=false};
-["tr-on","tr-from","tr-to","tr-step","tr-reps","tr-end","tr-click","tr-cin"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>{if(TR.run&&(id==="tr-on"||id==="tr-from")){$(id).type==="checkbox"?$(id).checked=TR[id==="tr-on"?"on":"from"]:$(id).value=TR.from;return}trRead()})});
+ if(!PDFB){
+  b.disabled=true;msg("PDF를 만드는 중입니다…");
+  try{PDFB=await makePDF()}catch(e){b.disabled=false;msg("PDF를 만들지 못했습니다 ("+(e&&(e.message||e.code)||"오류")+").");return}
+  b.disabled=false}
+ pickSave(fname()+stamp()+".pdf",PDFB,"application/pdf",".pdf","PDF 악보를 저장했습니다.")};
+["tr-on","tr-from","tr-to","tr-step","tr-reps","tr-end","tr-click","tr-cin"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>{if(TR.run&&(id==="tr-from"||id==="tr-on")){if(id==="tr-on")$(id).checked=true;else $(id).value=TR.from;return}trRead()})});
+let CURMENU="practice";
+function markMenu(k){
+ CURMENU=k;
+ document.querySelectorAll("#menu .menu-btn").forEach(b=>{const on=b.dataset.menu===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ $("sub-edit").hidden=(k!=="edit");
+ $("tempo").hidden=(k!=="practice")}
+function showMenu(k){
+ if(k===CURMENU)return;
+ markMenu(k);
+ if(k==="practice"){stopPlaybackOnly();enterPlayMode("연습 메뉴입니다. 템포와 마디 보기를 정하고 ▶ 시작을 누르세요.")}
+ else if(k==="edit"){setEditMode(true,"악보 만들기 메뉴입니다. 모든 악보 제작 기능과 저장을 사용할 수 있습니다.")}
+}
+document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
 (function initApp(){
  try{
   if(window.INIT&&typeof window.INIT==="object"){
