@@ -50,9 +50,11 @@ body.is-playing #score .sub-line,body.hide-sub #score .sub-line{display:none}
 .cell.on.oh::after{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--acc);background:transparent}
 .cell.on.cr::after{content:"✕";width:18px;height:18px;border-radius:50%;border:1.8px solid currentColor;background:none;font-size:.78rem;line-height:1;display:grid;place-items:center}
 .cell.on.acc::after{background:var(--acc)}
-.cell.on.side::after{content:"◇";width:auto;height:auto;background:none;color:var(--acc);font-size:1.05rem;font-weight:900;line-height:1}
-.cell.on.flam::after{content:"ˡ●";width:auto;height:auto;background:none;color:var(--acc);font-size:.78rem;font-weight:900;letter-spacing:-1px;line-height:1}
-.cell.on.drag::after{content:"ˡˡ●";width:auto;height:auto;background:none;color:var(--acc);font-size:.72rem;font-weight:900;letter-spacing:-1px;line-height:1}
+.cell.on.side::after{content:"✕";width:auto;height:auto;background:none;color:var(--acc);font-size:1.1rem;font-weight:900;line-height:1}
+.cell.on.flam::after,.cell.on.drag::after{content:"";width:13px;height:13px;border-radius:50%;background:var(--acc);transform:translateY(4px)}
+.cell.on.flam::before,.cell.on.drag::before{content:"";position:absolute;top:3px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.cell.on.flam::before{left:calc(50% - 8px)}
+.cell.on.drag::before{left:calc(50% - 11px);box-shadow:7px 0 0 var(--acc)}
 .cell.now{background:var(--play)}
 .cnt{display:flex;margin-left:64px;min-width:max-content}
 .cnt span{width:var(--cw,30px);text-align:center;font-size:.7rem;color:var(--mute)}
@@ -120,7 +122,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <div class="sub" id="sub-edit" hidden>
 <label class="edit-only">악보 제목<input type="text" id="title" value="새 비트"></label>
 <label class="edit-only">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid" selected>격자 방식</option></select></label>
-<label class="edit-only">음표 단위<select id="res"><option value="4">4비트 (4분음표)</option><option value="8">8비트 (8분음표)</option><option value="16" selected="">16비트 (16분음표)</option></select></label>
+<label class="edit-only">박자 쪼갬<select id="res"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option></select></label>
 <label id="savel">저장 방식<select id="savem"><option value="html">HTML 저장</option><option value="pdf">PDF 저장</option></select></label>
 <button id="saveb">저장하기</button>
 <button id="htmlb" hidden>HTML 저장</button><button id="pdfb" hidden>PDF 저장</button>
@@ -129,8 +131,8 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
 <section class="panel help edit-only"><h2>사용 방법</h2>
-<p><b>메뉴</b> 맨 위의 <b>재생 · 편집</b> 메뉴를 누르면 그 아래에 해당 하부 메뉴가 나타납니다. 처음에는 재생 메뉴로 시작하며, ▶ 시작/■ 정지, 템포(BPM), 마디 보기를 선택할 수 있고 ‘BPM 자동 상승’을 켜면 반복할 때마다 템포가 올라가는 템포 연습을 할 수 있습니다. <b>편집</b> 메뉴에서는 제목·편집 방식·음표 단위와 HTML·PDF 저장을 사용합니다.</p>
-<p><b>격자 방식</b> 칸을 눌러 음표를 넣고 빼세요. 하이햇 칸을 누를 때마다 <b>하이햇 → 오픈하이햇 → 지움</b> 순서로 바뀌며, 스네어 칸을 누를 때마다 <b>스네어 정박 → 사이드스틱(◇) → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 4/4 박자이고, 음표 단위를 4비트·8비트·16비트로 바꿔 가며 그릴 수 있습니다. 4비트나 8비트로 바꾸면 그 단위에 맞지 않는 음표는 지워집니다.</p>
+<p><b>메뉴</b> 맨 위의 <b>재생 · 편집</b> 메뉴를 누르면 그 아래에 해당 하부 메뉴가 나타납니다. 처음에는 재생 메뉴로 시작하며, ▶ 시작/■ 정지, 템포(BPM), 마디 보기를 선택할 수 있고 ‘BPM 자동 상승’을 켜면 반복할 때마다 템포가 올라가는 템포 연습을 할 수 있습니다. <b>편집</b> 메뉴에서는 제목·편집 방식·박자 쪼갬과 HTML·PDF 저장을 사용합니다.</p>
+<p><b>격자 방식</b> 칸을 눌러 음표를 넣고 빼세요. 하이햇 칸을 누를 때마다 <b>하이햇 → 오픈하이햇 → 지움</b> 순서로 바뀌며, 스네어 칸을 누를 때마다 <b>스네어 정박(●) → 사이드스틱(✕) → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 4/4 박자이고, 박자 쪼갬을 4비트·8비트·16비트로 바꿔 가며 그릴 수 있습니다. 4비트나 8비트로 바꾸면 그 단위에 맞지 않는 음표는 지워집니다.</p>
 <p><b>악보 방식</b> 위에서 ‘악보 방식’을 고르면 악보에서 음표가 들어갈 자리를 눌러 음표를 넣고 뺄 수 있습니다. 스네어 자리를 누를 때마다 <b>스네어 정박 → 사이드스틱 → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 하이햇 자리는 누를 때마다 하이햇, 오픈햇, 지움 순서로 바뀝니다. 쉼표는 음표가 없는 자리에 자동으로 나타납니다.</p>
 <p><b>마디 편집</b> 먼저 <b>편집</b> 메뉴를 누르세요. 재생 모드에서는 복사·붙여넣기·추가·삭제·반복 버튼이 숨겨지며, 편집 모드에서 각 마디 상단의 아이콘으로 복사, 붙여넣기, 빈 마디 추가, 삭제, 반복을 할 수 있습니다. <b>반복</b> 버튼을 <b>한 번 클릭</b>하면 해당 마디가 반복 선택되고, 선택된 상태에서 <b>한 번 더 클릭</b>하면 선택 해제됩니다. 붙여넣기는 해당 마디 바로 뒤에 삽입됩니다. 마디는 최대 32개까지 둘 수 있습니다.</p>
 <p><b>연주와 반복</b> 템포(BPM)를 정하고 연주하면 연주 위치가 표시됩니다. 재생 모드에서는 반복 선택된 마디만 마디 보기 단위로 표시되며(반복 선택이 없으면 전체 마디를 마디 보기 단위로 표시), 반복 버튼으로 고른 마디들만 반복해서 연주합니다.</p>
@@ -141,7 +143,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 const BODY0=(()=>{let h="";for(const n of document.body.childNodes){if(n.id==="app")break;if(n.nodeType==1&&n.tagName!=="SCRIPT")h+=n.outerHTML;else if(n.nodeType==3)h+=n.textContent}return h})();
 const LANES=[
 {id:"cr",n:"크래시",x:1,f:520},{id:"rd",n:"라이드",x:1,f:420},{id:"hh",n:"하이햇",x:1,f:340},{id:"oh",n:"오픈햇",x:1,f:300},
-{id:"t1",n:"하이탐",f:220},{id:"t2",n:"미들탐",f:180},{id:"sn",n:"스네어",f:190},{id:"ft",n:"플로어탐",f:110},{id:"kd",n:"킥",f:60}];
+{id:"t1",n:"스몰탐",f:220},{id:"t2",n:"미들탐",f:180},{id:"sn",n:"스네어",f:190},{id:"ft",n:"플로어",f:110},{id:"kd",n:"베이스",f:60}];
 const GRID_LANES=LANES.filter(l=>l.id!=="oh");
 const STEPS=16,MAXM=32;
 let S={title:"새 비트",bpm:100,m:1,res:16,g:{}};
@@ -156,6 +158,12 @@ function cycleHihatAt(idx){
  if(g.oh[idx]){g.oh[idx]=0;return null}
  g.hh[idx]=1;g.oh[idx]=0;return "hh";
 }
+function crashLabel(v){return v?"크래시":"크래시 음표 끔"}
+function rideLabel(v){return v?"라이드":"라이드 음표 끔"}
+function smallTomLabel(v){return v?"스몰탐":"스몰탐 음표 끔"}
+function middleTomLabel(v){return v?"미들탐":"미들탐 음표 끔"}
+function floorLabel(v){return v?"플로어":"플로어 음표 끔"}
+function bassLabel(v){return v?"베이스":"베이스 음표 끔"}
 function hihatLabel(state){return state==="hh"?"하이햇":state==="oh"?"오픈하이햇":"하이햇 음표 끔"}
 function normMeasures(){const n=Math.min(MAXM,Math.max(1,parseInt(S.m,10)||1));S.m=n;REP=Array.from(new Set(REP.map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=n))).sort((a,b)=>a-b);playView=[1,2,3,4].includes(+playView)?+playView:1;return n}
 function rng(){const m=normMeasures();const rawE=parseInt(LE,10);const e=Math.min(rawE>0?rawE:m,m);const rawS=parseInt(LS,10);const s=Math.min(Math.max(1,rawS>0?rawS:1),e);return[s,e]}
@@ -288,6 +296,12 @@ function render(){
      S.g[l.id][idx]=S.g[l.id][idx]?0:1;
      syncCellVisual(b,l.id,idx);score();
      if(S.g[l.id][idx])hit(l.id,ac().currentTime,S.g[l.id][idx]);
+     if(l.id==="cr")msg("크래시: "+crashLabel(S.g.cr[idx]));
+     if(l.id==="rd")msg("라이드: "+rideLabel(S.g.rd[idx]));
+     if(l.id==="t1")msg("스몰탐: "+smallTomLabel(S.g.t1[idx]));
+     if(l.id==="t2")msg("미들탐: "+middleTomLabel(S.g.t2[idx]));
+     if(l.id==="ft")msg("플로어: "+floorLabel(S.g.ft[idx]));
+     if(l.id==="kd")msg("베이스: "+bassLabel(S.g.kd[idx]));
     };
     cs.appendChild(b)}
    r.appendChild(cs);d.appendChild(r)});
@@ -696,7 +710,7 @@ function hitScoreAt(e){
  sv.querySelectorAll("rect.cl").forEach(r=>{const x=+r.getAttribute("x"),y=+r.getAttribute("y"),w=+r.getAttribute("width"),h=+r.getAttribute("height");if(q.x>=x&&q.x<x+w&&q.y>=y&&q.y<y+h)hr=r});
  if(!hr)return;
  const i=+hr.dataset.i,k=STEPS/S.res;
- if(i%k){msg("현재 "+S.res+"비트 단위에서는 그 자리에 음표를 넣을 수 없습니다. 음표 단위를 16비트로 바꿔 주세요.");return}
+ if(i%k){msg("현재 "+S.res+"비트 단위에서는 그 자리에 음표를 넣을 수 없습니다. 박자 쪼갬을 16비트로 바꿔 주세요.");return}
  const pos=(q.y-(+hr.getAttribute("y")+38))/4;let best=null,bd=99;
  LANES.forEach(l=>{if(l.id=="oh")return;const d=Math.abs(POS[l.id]-pos);if(d<bd){bd=d;best=l.id}});
  const g=S.g;
