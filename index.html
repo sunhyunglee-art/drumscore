@@ -96,8 +96,8 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <main>
 
 <nav class="menu" id="menu">
-<button type="button" class="menu-btn on" data-menu="practice">연습</button>
-<button type="button" class="menu-btn" data-menu="edit">악보 만들기</button>
+<button type="button" class="menu-btn on" data-menu="practice">재생</button>
+<button type="button" class="menu-btn" data-menu="edit">편집</button>
 </nav>
 <section class="panel tempo-panel" id="tempo">
 <div class="tr-row">
@@ -129,12 +129,12 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
 <section class="panel help edit-only"><h2>사용 방법</h2>
-<p><b>메뉴</b> 맨 위의 <b>연습 · 악보 만들기</b> 메뉴를 누르면 그 아래에 해당 하부 메뉴가 나타납니다. 처음에는 연습 메뉴로 시작하며, ▶ 시작/■ 정지, 템포(BPM), 마디 보기를 선택할 수 있고 ‘BPM 자동 상승’을 켜면 반복할 때마다 템포가 올라가는 템포 연습을 할 수 있습니다. <b>악보 만들기</b> 메뉴에서는 제목·편집 방식·음표 단위와 HTML·PDF 저장을 사용합니다.</p>
+<p><b>메뉴</b> 맨 위의 <b>재생 · 편집</b> 메뉴를 누르면 그 아래에 해당 하부 메뉴가 나타납니다. 처음에는 재생 메뉴로 시작하며, ▶ 시작/■ 정지, 템포(BPM), 마디 보기를 선택할 수 있고 ‘BPM 자동 상승’을 켜면 반복할 때마다 템포가 올라가는 템포 연습을 할 수 있습니다. <b>편집</b> 메뉴에서는 제목·편집 방식·음표 단위와 HTML·PDF 저장을 사용합니다.</p>
 <p><b>격자 방식</b> 칸을 눌러 음표를 넣고 빼세요. 하이햇 칸을 누를 때마다 <b>하이햇 → 오픈하이햇 → 지움</b> 순서로 바뀌며, 스네어 칸을 누를 때마다 <b>스네어 정박 → 사이드스틱(◇) → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 4/4 박자이고, 음표 단위를 4비트·8비트·16비트로 바꿔 가며 그릴 수 있습니다. 4비트나 8비트로 바꾸면 그 단위에 맞지 않는 음표는 지워집니다.</p>
 <p><b>악보 방식</b> 위에서 ‘악보 방식’을 고르면 악보에서 음표가 들어갈 자리를 눌러 음표를 넣고 뺄 수 있습니다. 스네어 자리를 누를 때마다 <b>스네어 정박 → 사이드스틱 → 플램 → 드래그 → 지움</b> 순서로 바뀝니다. 하이햇 자리는 누를 때마다 하이햇, 오픈햇, 지움 순서로 바뀝니다. 쉼표는 음표가 없는 자리에 자동으로 나타납니다.</p>
-<p><b>마디 편집</b> 먼저 <b>악보 만들기</b> 메뉴를 누르세요. 연습 모드에서는 복사·붙여넣기·추가·삭제·반복 버튼이 숨겨지며, 편집 모드에서 각 마디 상단의 아이콘으로 복사, 붙여넣기, 빈 마디 추가, 삭제, 반복을 할 수 있습니다. <b>반복</b> 버튼을 <b>한 번 클릭</b>하면 해당 마디가 반복 선택되고, 선택된 상태에서 <b>한 번 더 클릭</b>하면 선택 해제됩니다. 붙여넣기는 해당 마디 바로 뒤에 삽입됩니다. 마디는 최대 32개까지 둘 수 있습니다.</p>
-<p><b>연주와 반복</b> 템포(BPM)를 정하고 연주하면 연주 위치가 표시됩니다. 연습 모드에서는 반복 선택된 마디만 마디 보기 단위로 표시되며(반복 선택이 없으면 전체 마디를 마디 보기 단위로 표시), 반복 버튼으로 고른 마디들만 반복해서 연주합니다.</p>
-<p><b>저장</b> <b>악보 만들기</b> 메뉴에서 저장 방식을 ‘HTML 저장’으로 고르고 저장하기를 누르면 편집·연주 기능이 모두 들어 있는 파일을 만들어, 저장한 파일을 브라우저에서 열어 계속 편집할 수 있습니다. ‘PDF 저장’을 고르고 저장하기를 누르면 PDF를 만들어 바로 저장합니다. 저장하기를 누르면 크롬과 엣지에서는 저장할 폴더와 파일 이름을 고르는 창이 뜹니다. 아이폰에서는 공유 화면이 열리니 ‘파일에 저장’에서 폴더를 고르세요. 맥 사파리는 폴더 선택 창을 지원하지 않아 다운로드 폴더에 저장되며, 사파리 설정의 일반에서 ‘파일 다운로드 위치’를 ‘항상 확인’으로 바꾸면 매번 폴더를 고를 수 있습니다. 파일 이름에는 저장한 날짜와 시각이 붙습니다.</p>
+<p><b>마디 편집</b> 먼저 <b>편집</b> 메뉴를 누르세요. 재생 모드에서는 복사·붙여넣기·추가·삭제·반복 버튼이 숨겨지며, 편집 모드에서 각 마디 상단의 아이콘으로 복사, 붙여넣기, 빈 마디 추가, 삭제, 반복을 할 수 있습니다. <b>반복</b> 버튼을 <b>한 번 클릭</b>하면 해당 마디가 반복 선택되고, 선택된 상태에서 <b>한 번 더 클릭</b>하면 선택 해제됩니다. 붙여넣기는 해당 마디 바로 뒤에 삽입됩니다. 마디는 최대 32개까지 둘 수 있습니다.</p>
+<p><b>연주와 반복</b> 템포(BPM)를 정하고 연주하면 연주 위치가 표시됩니다. 재생 모드에서는 반복 선택된 마디만 마디 보기 단위로 표시되며(반복 선택이 없으면 전체 마디를 마디 보기 단위로 표시), 반복 버튼으로 고른 마디들만 반복해서 연주합니다.</p>
+<p><b>저장</b> <b>편집</b> 메뉴에서 저장 방식을 ‘HTML 저장’으로 고르고 저장하기를 누르면 편집·연주 기능이 모두 들어 있는 파일을 만들어, 저장한 파일을 브라우저에서 열어 계속 편집할 수 있습니다. ‘PDF 저장’을 고르고 저장하기를 누르면 PDF를 만들어 바로 저장합니다. 저장하기를 누르면 크롬과 엣지에서는 저장할 폴더와 파일 이름을 고르는 창이 뜹니다. 아이폰에서는 공유 화면이 열리니 ‘파일에 저장’에서 폴더를 고르세요. 맥 사파리는 폴더 선택 창을 지원하지 않아 다운로드 폴더에 저장되며, 사파리 설정의 일반에서 ‘파일 다운로드 위치’를 ‘항상 확인’으로 바꾸면 매번 폴더를 고를 수 있습니다. 파일 이름에는 저장한 날짜와 시각이 붙습니다.</p>
 </section>
 </main>
 <script>window.INIT={"title":"새 비트","bpm":100,"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0};</script><script id="app">
@@ -337,10 +337,11 @@ function trApply(o){
  $("tr-on").checked=!!o.on;$("tr-from").value=o.from;$("tr-to").value=o.to;$("tr-step").value=o.step;$("tr-reps").value=o.reps;
  $("tr-end").value=o.end==="stop"?"stop":"keep";$("tr-click").checked=o.click!==false;$("tr-cin").checked=o.cin!==false;trRead()}
 function trStatus(){
+ $("tr-on").disabled=TR.run||playing;
  const el=$("tr-status");if(!el)return;
- if(TR.run){el.className="tr-status run";el.textContent="연습 중 · 현재 "+S.bpm+" BPM → 목표 "+TR.to+" BPM · "+(TR.n+1)+"/"+TR.reps+"번째 반복";return}
+ if(TR.run){el.className="tr-status run";el.textContent="재생 중 · 현재 "+S.bpm+" BPM → 목표 "+TR.to+" BPM · "+(TR.n+1)+"/"+TR.reps+"번째 반복";return}
  el.className="tr-status";
- el.textContent=TR.on?TR.from+" BPM에서 시작해 "+TR.reps+"번 반복할 때마다 "+TR.step+"씩 올려 "+TR.to+" BPM까지 연습합니다. 정지하면 원래 템포("+(S.bpm||100)+")로 돌아갑니다.":""}
+ el.textContent=TR.on?TR.from+" BPM에서 시작해 "+TR.reps+"번 반복할 때마다 "+TR.step+"씩 올려 "+TR.to+" BPM까지 재생합니다. 정지하면 원래 템포("+(S.bpm||100)+")로 돌아갑니다.":""}
 function clickSnd(c,t,acc){tone(c,t,acc?1800:1200,acc?1700:1100,.03,acc?.35:.22,"sine")}
 function trStart(){
  if(!TR.on)return;trRead();
@@ -363,7 +364,7 @@ function trLoopEnd(t){
   else if(S.bpm===TR.to){
    if(TR.end==="stop"){
     TR.halt=true;
-    setTimeout(()=>{if(TR.run){stopPlaybackOnly();msg("목표 템포 "+TR.to+" BPM 연습을 마쳤습니다. 원래 템포로 돌아갔습니다.")}},delay);
+    setTimeout(()=>{if(TR.run){stopPlaybackOnly();msg("목표 템포 "+TR.to+" BPM 재생을 마쳤습니다. 원래 템포로 돌아갔습니다.")}},delay);
     return true}
   }else S.bpm=Math.min(TR.to,S.bpm+TR.step)}
  setTimeout(trShow,delay);return false}
@@ -405,11 +406,15 @@ function applyEditState(){
   const keep=playMode&&el.closest(".play-keep");
   el.disabled=keep?false:!canEdit;
  });
+ document.querySelectorAll(".mico").forEach(b=>{
+  const k=b.dataset.a;
+  if(!canEdit||(k==="pst"&&(!CLIP||S.m>=MAXM))||(k==="add"&&S.m>=MAXM)||(k==="del"&&S.m<=1))b.disabled=true;
+ });
  if(!canEdit)$("score").classList.add("ro");
  else $("score").classList.toggle("ro",MODE!="score");
 }
 function stopPlaybackOnly(){
- if(playing){playing=false;clearInterval(timer);timer=null;mark(-1);$("play").textContent="▶ 시작";if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
+ if(playing){playing=false;clearInterval(timer);timer=null;mark(-1);$("play").textContent="▶ 시작";trStatus();if(TR.run){TR.run=false;TR.halt=false;S.bpm=TR.base;$("bpm").value=S.bpm;trStatus();score()}}
 }
 function enterPlayMode(mText){
  playMode=true;canEdit=false;
@@ -426,11 +431,11 @@ function setEditMode(v,mText){
  if(mText!==undefined)msg(mText);
 }
 function toggle(){
- if(playing){stopPlaybackOnly();enterPlayMode("연주를 일시 정지했습니다. 템포나 마디 보기를 조절하거나 '악보 만들기' 메뉴를 누르세요.");return}
+ if(playing){stopPlaybackOnly();enterPlayMode("연주를 일시 정지했습니다. 템포나 마디 보기를 조절하거나 '편집' 메뉴를 누르세요.");return}
  trStart();
- enterPlayMode("연습 모드입니다. 템포와 마디 보기만 표시되며, 다른 편집은 '악보 만들기' 메뉴를 누르세요.");
+ enterPlayMode("재생 모드입니다. 템포와 마디 보기만 표시되며, 다른 편집은 '편집' 메뉴를 누르세요.");
  const steps=getPlayStepList();
- playing=true;cur=steps.length?steps[0]:0;nb=ac().currentTime+.05;trCountIn();tick();timer=setInterval(tick,40);$("play").textContent="■ 정지";applyEditState()}
+ playing=true;trStatus();cur=steps.length?steps[0]:0;nb=ac().currentTime+.05;trCountIn();tick();timer=setInterval(tick,40);$("play").textContent="■ 정지";applyEditState()}
 function applyLoopChange(mText){
  const wasPlaying=playing,steps=getPlayStepList();
  if(wasPlaying){clearInterval(timer);playing=false}
@@ -479,18 +484,17 @@ function svgNoteGlyph(l,v,x,y,dataAttr){
 function renderSingleMeasureSVG(mIdx,opt){
  const hideSub=Boolean(opt&&opt.hideSub);
  const includeHeader=Boolean(opt&&opt.includeHeader);
- const kq=STEPS/S.res,H=4,pad=58,sw=26,W=pad+STEPS*sw+26,HT=includeHeader?152:124,y0=includeHeader?92:64;
- const beatY=includeHeader?50:(y0-44);
+ const kq=STEPS/S.res,H=4,pad=58,sw=26,W=pad+STEPS*sw+26,showTitle=false,HT=showTitle?152:124,y0=showTitle?92:64;
+ const beatY=showTitle?50:(y0-44);
  let o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+HT+'" width="'+W+'" height="'+HT+'" font-family="Noto Sans KR,sans-serif"><rect width="100%" height="100%" fill="#fff"/><g stroke="#000" fill="#000" stroke-width="1">';
  if(includeHeader){
-  o+='<text x="'+W/2+'" y="26" text-anchor="middle" font-size="18" font-weight="700" stroke="none">'+esc(S.title)+'</text><text x="16" y="48" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
+  if(showTitle)o+='<text x="'+W/2+'" y="26" text-anchor="middle" font-size="18" font-weight="700" stroke="none">'+esc(S.title)+'</text>';
+  o+='<text x="16" y="'+(beatY-2)+'" font-size="10.8" stroke="none">B/M '+S.bpm+'</text>';
  }
  const stems=(it,dir)=>{let s='';if(!it.length)return s;
   const by=dir<0?Math.min(...it.map(a=>a.top))-26:Math.max(...it.map(a=>a.bot))+26;
   it.forEach(a=>{const sx=a.x+dir*-5;s+='<line x1="'+sx+'" y1="'+(dir<0?a.bot:a.top)+'" x2="'+sx+'" y2="'+by+'" stroke-width="1.2"/>'});
   const sx=a=>a.x+dir*-5,bh=dir<0?by:by-3,b2=dir<0?by+5:by-8;
-  // 한 박 안에서 다음 음표까지의 간격으로 음가를 계산합니다.
-  // 위치 0,1만 남으면 1은 16분음표(1칸), e는 점8분음표(3칸)입니다.
   const duration=it.map((a,i)=>{
    const beatEnd=Math.floor(a.t/4)*4+4;
    const next=it[i+1];
@@ -501,7 +505,6 @@ function renderSingleMeasureSVG(mIdx,opt){
    for(let k=0;k<flags;k++)s+='<path d="M'+sx(a)+' '+(by+(dir<0?k*5:-k*5))+' q8 '+(dir<0?6:-6)+' 5 '+(dir<0?14:-14)+'" fill="none" stroke-width="1.6"/>';
    if(duration[0]===3)s+='<circle cx="'+(a.x+9)+'" cy="'+((a.top+a.bot)/2)+'" r="1.7" stroke="none"/>';
   }else{
-   // 기본 빔은 연결하고, 16분음표에는 보조 빔, 점8분음표에는 점을 표시합니다.
    s+='<rect x="'+sx(it[0])+'" y="'+bh+'" width="'+(sx(it[it.length-1])-sx(it[0]))+'" height="3" stroke="none"/>';
    const paired=new Set();
    for(let j=0;j<it.length-1;j++)if(duration[j]===1&&duration[j+1]===1){
@@ -558,8 +561,6 @@ function scoreSVG(opt){
   const by=dir<0?Math.min(...it.map(a=>a.top))-26:Math.max(...it.map(a=>a.bot))+26;
   it.forEach(a=>{const sx=a.x+dir*-5;s+='<line x1="'+sx+'" y1="'+(dir<0?a.bot:a.top)+'" x2="'+sx+'" y2="'+by+'" stroke-width="1.2"/>'});
   const sx=a=>a.x+dir*-5,bh=dir<0?by:by-3,b2=dir<0?by+5:by-8;
-  // 한 박 안에서 다음 음표까지의 간격으로 음가를 계산합니다.
-  // 위치 0,1만 남으면 1은 16분음표(1칸), e는 점8분음표(3칸)입니다.
   const duration=it.map((a,i)=>{
    const beatEnd=Math.floor(a.t/4)*4+4;
    const next=it[i+1];
@@ -570,7 +571,6 @@ function scoreSVG(opt){
    for(let k=0;k<flags;k++)s+='<path d="M'+sx(a)+' '+(by+(dir<0?k*5:-k*5))+' q8 '+(dir<0?6:-6)+' 5 '+(dir<0?14:-14)+'" fill="none" stroke-width="1.6"/>';
    if(duration[0]===3)s+='<circle cx="'+(a.x+9)+'" cy="'+((a.top+a.bot)/2)+'" r="1.7" stroke="none"/>';
   }else{
-   // 기본 빔은 연결하고, 16분음표에는 보조 빔, 점8분음표에는 점을 표시합니다.
    s+='<rect x="'+sx(it[0])+'" y="'+bh+'" width="'+(sx(it[it.length-1])-sx(it[0]))+'" height="3" stroke="none"/>';
    const paired=new Set();
    for(let j=0;j<it.length-1;j++)if(duration[j]===1&&duration[j+1]===1){
@@ -798,8 +798,8 @@ function markMenu(k){
 function showMenu(k){
  if(k===CURMENU)return;
  markMenu(k);
- if(k==="practice"){stopPlaybackOnly();enterPlayMode("연습 메뉴입니다. 템포와 마디 보기를 정하고 ▶ 시작을 누르세요.")}
- else if(k==="edit"){setEditMode(true,"악보 만들기 메뉴입니다. 모든 악보 제작 기능과 저장을 사용할 수 있습니다.")}
+ if(k==="practice"){stopPlaybackOnly();enterPlayMode("재생 메뉴입니다. 템포와 마디 보기를 정하고 ▶ 시작을 누르세요.")}
+ else if(k==="edit"){setEditMode(true,"편집 메뉴입니다. 모든 악보 제작 기능과 저장을 사용할 수 있습니다.")}
 }
 document.querySelectorAll("#menu .menu-btn").forEach(b=>{b.onclick=()=>showMenu(b.dataset.menu)});
 (function initApp(){
