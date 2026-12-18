@@ -125,7 +125,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .msg:empty{display:none}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
  /* --tp-scale: 재생 메뉴 글자 배율(0.5 = 현재의 50%). --tp-m: 버튼·입력칸 높이 배율 */
- :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 110px);--tp-scale:1;--tp-m:.8;--sidew:calc(210px + env(safe-area-inset-right,0px))}
+ :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 110px);--tp-scale:.5;--tp-m:.8;--sidew:calc(210px + env(safe-area-inset-right,0px))}
  html{-webkit-tap-highlight-color:transparent}
  main,body.mode-play main{max-width:none;display:flex;flex-direction:column;padding:8px 8px calc(var(--bars) + 12px)}
  input,select,textarea{font-size:16px;min-height:44px;border-radius:10px}
@@ -143,26 +143,26 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 
  /* 재생 메뉴(고정 패널) - 글자는 --tp-scale 배율로 축소 */
  .tempo-panel{display:block;position:fixed;left:0;right:0;bottom:var(--navtot);z-index:35;margin:0;border-width:1px 0 0;border-radius:14px 14px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.14);max-height:58vh;overflow:auto;padding:8px 12px}
- .tempo-panel label{font-size:.78rem}
- .tempo-panel input,.tempo-panel select{font-size:16px;min-height:calc(44px*var(--tp-m));padding:2px 8px}
+ .tempo-panel label{font-size:max(8px,calc(10.5px*var(--tp-scale)))}
+ .tempo-panel input,.tempo-panel select{font-size:max(8px,calc(16px*var(--tp-scale)));min-height:calc(44px*var(--tp-m));padding:2px 8px}
  .tempo-panel input[type=checkbox]{min-height:0;width:calc(22px*var(--tp-m));height:calc(22px*var(--tp-m));padding:0}
  .tr-main{display:flex;align-items:center;gap:calc(10px*var(--tp-m))}
  .tr-row{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));align-items:center;margin-top:calc(8px*var(--tp-m))}
- .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:.78rem}
- #play{flex:1 1 auto;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:16px;font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+ .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
+ #play{flex:1 1 auto;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:max(8px,calc(19.2px*var(--tp-scale)));font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
  body.is-playing #play{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--panel)!important}
  .bpm-box{flex:none;align-items:center;gap:calc(6px*var(--tp-m))}
  .bpm-box label{align-items:center;gap:0}
- .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:16px;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
- #bpm{width:calc(76px*var(--tp-m));text-align:center;font-size:16px;font-weight:700}
+ .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:max(8px,calc(24px*var(--tp-scale)));border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ #bpm{width:calc(76px*var(--tp-m));text-align:center;font-size:max(8px,calc(22px*var(--tp-scale)));font-weight:700}
  .tr-more{margin-top:calc(4px*var(--tp-m))}
- .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:.88rem;font-weight:700}
+ .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
  .tr-more>summary::after,.sub-more>summary::after{content:"▾";margin-left:auto;font-size:1rem;transition:transform .15s}
  .tr-more[open]>summary::after,.sub-more[open]>summary::after{transform:rotate(180deg)}
  .tr-fields{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));margin-top:6px}
  .tr-fields[hidden]{display:none}
  .tr-fields input[type=number],.tr-fields select{width:100%}
- .tr-status{margin:6px 0 0;font-size:.85rem}
+ .tr-status{margin:6px 0 0;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
 
  /* 편집 메뉴 */
  .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;margin:0 0 8px;align-items:end}
@@ -252,6 +252,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <div class="sub-more-body">
 <label class="edit-only" data-help="악보 제목을 입력합니다.">악보 제목<input type="text" id="title" value="새악보"></label>
 <label id="savel" data-help="HTML 악보는 다시 불러와 편집할 수 있고, PDF는 인쇄·공유용이라 불러올 수 없습니다.">저장 방식<select id="savem"><option value="html">HTML 악보</option><option value="pdf">PDF 저장</option></select></label>
+<label id="appl" class="edit-only" style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)" data-help="체크하면 저장한 HTML 파일 안에 웹앱 전체가 들어가, 파일만 열어도 재생·편집이 가능합니다(파일 크기가 커집니다). 체크하지 않으면 악보 그림과 데이터만 저장합니다."><input type="checkbox" id="saveapp" style="min-width:0;width:auto;padding:0"> 웹앱 포함</label>
 <button id="saveb" data-help="선택한 형식으로 악보를 저장합니다. 수정할 악보는 HTML 악보로 저장하세요.">저장</button>
 <button type="button" class="edit-only" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button><input type="file" id="import-html-file" accept=".html,.htm,text/html" hidden>
 <button id="htmlb" hidden>HTML 저장</button><button id="pdfb" hidden>PDF 저장</button>
@@ -289,6 +290,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <li><b>저장</b>: 저장 방식을 선택한 뒤 HTML 악보 또는 PDF를 저장합니다.
  <ol>
   <li>HTML 악보는 브라우저에서 다시 열어 이어서 편집하거나 연주할 수 있습니다.</li>
+  <li><b>웹앱 포함</b>을 체크하고 HTML로 저장하면 앱 전체가 파일 안에 함께 저장되어, 그 파일만 열어도 이 앱처럼 재생·편집할 수 있습니다. 파일 이름에는 “_웹앱”이 붙고 크기는 약 100KB 커집니다. 이 파일도 “읽기”로 불러올 수 있습니다.</li>
   <li>PDF는 인쇄·공유용 악보입니다. 악보가 그림으로 저장되므로 <b>PDF는 읽기로 불러오거나 수정할 수 없습니다.</b> 나중에 수정할 악보는 반드시 HTML 악보로도 저장해 두세요.</li>
  </ol>
 </li>
@@ -308,6 +310,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 
 </main>
 <script>window.INIT={"title":"새악보","bpm":100,"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0};</script><script id="app">
+const APP_SNAP="<!DOCTYPE html>"+document.documentElement.outerHTML;
 const BODY0=(()=>{let h="";for(const n of document.body.childNodes){if(n.id==="app")break;if(n.nodeType==1&&n.tagName!=="SCRIPT")h+=n.outerHTML;else if(n.nodeType==3)h+=n.textContent}return h})();
 const LANES=[
 {id:"cr",n:"크래시",x:1,f:520},{id:"rd",n:"라이드",x:1,f:420},{id:"rb",n:"라이드 벨",x:1,f:460},{id:"hh",n:"하이햇",x:1,f:340},{id:"oh",n:"오픈햇",x:1,f:300},{id:"hf",n:"하이햇 풋",x:1,f:120},
@@ -941,9 +944,12 @@ it.forEach(a=>{if(a.accent)s+='<text x="'+(sx(a)+6)+'" y="'+(by-7)+'" text-ancho
      o+=rl(u,y0+8);if(dn.length)o+=rl(d,y0+46,true)}}
   }}
  return o+'</g></svg>'}
-function exportHTML(){
+function exportHTML(withApp){
  sync();rebuildStickings();const rows=scoreSystemRows(4,true),rg=rng(),I={title:S.title,bpm:TR.run?TR.base:S.bpm,tr:{on:TR.on,from:TR.from,to:TR.to,step:TR.step,reps:TR.reps,end:TR.end,click:TR.click,cin:TR.cin},m:S.m,res:S.res,g:S.g,ls:rg[0],le:LE?rg[1]:0,rep:REP.slice(),playView:4,displayLines:playView,stickMeasures:STICK_MEASURES.slice(),stickHands:STICK_HANDS,lastSelected:LAST_SELECTED};
- const data=JSON.stringify(I).replace(/</g,"\\u003c");
+ const data=JSON.stringify(I).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+ if(withApp){const a="<script>window.INIT=",i=APP_SNAP.indexOf(a),j=i<0?-1:APP_SNAP.indexOf("<\/script>",i);
+  if(i>=0&&j>i){let h=APP_SNAP.slice(0,i)+a+data+APP_SNAP.slice(j);h=h.replace(/<title>[\s\S]*?<\/title>/,"<title>"+esc(S.title)+"</title>");return h}
+  throw new Error("웹앱 원본을 찾지 못했습니다.")}
  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(S.title)+'</title><style>body{margin:24px auto;padding:0 16px;max-width:1200px;font:16px/1.5 system-ui,sans-serif;color:#1c2b3a}h1{font-size:1.5rem}svg{display:block;max-width:100%;height:auto;background:#fff}</style></head><body><h1>'+esc(S.title)+'</h1><p>'+S.bpm+' BPM · 4/4 · '+S.m+'마디</p>'+scoreSVG({hideSub:true,per:4,mw:260,systemRows:rows})+'<script type="application/json" id="score-data">'+data+'<\/script></body></html>'}
 function buildPDF(pages,PW,PH){
  const enc=new TextEncoder(),parts=[],off=[];let len=0;
@@ -1168,10 +1174,10 @@ async function pickSave(nm,bl,mime,ext,ok){
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  if(ios&&navigator.canShare&&navigator.share){try{const f=new File([bl],nm,{type:mime});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg("공유 화면에서 ‘파일에 저장’을 고르면 저장할 폴더를 선택할 수 있습니다. 파일 이름: "+nm);return}}catch(e){if(e&&e.name==="AbortError"){msg("저장을 취소했습니다.");return}}}
  doSave(nm,bl,ok)}
-function updSave(){const b=$("saveb"),s=$("savem");if(b&&s)b.textContent="저장"}
+function updSave(){const b=$("saveb"),s=$("savem"),a=$("appl");if(b&&s)b.textContent="저장";if(a&&s)a.style.display=s.value==="html"?"":"none"}
 $("savem").onchange=updSave;
 $("saveb").onclick=()=>{($("savem").value==="pdf"?$("pdfb"):$("htmlb")).click()};
-$("htmlb").onclick=()=>{sync();const bl=new Blob([exportHTML()],{type:"text/html"});pickSave(fname()+stamp()+".html",bl,"text/html",".html","악보 정보를 HTML 파일로 저장했습니다.")};
+$("htmlb").onclick=()=>{sync();const app=!!($("saveapp")&&$("saveapp").checked);let h;try{h=exportHTML(app)}catch(e){msg("저장하지 못했습니다: "+(e&&e.message||"오류"));return}const bl=new Blob([h],{type:"text/html"});pickSave(fname()+stamp()+(app?"_웹앱":"")+".html",bl,"text/html",".html",app?"웹앱을 포함한 HTML 파일로 저장했습니다. 이 파일만 열어도 재생·편집할 수 있습니다.":"악보 정보를 HTML 파일로 저장했습니다.")};
 function readSavedHtmlScore(html){
  const doc=new DOMParser().parseFromString(html,"text/html");
  const saved=doc.getElementById("score-data");
