@@ -263,7 +263,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.4</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.5</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴의 “제목 · 저장 · 읽기”와 재생 메뉴의 “자동 상승 설정값”은 눌러서 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -1149,7 +1149,7 @@ function handleMeasureClick(e){if(!canEdit)return;const t=e.target.closest("butt
  if(t.dataset.a=="copy"){CLIP={n:k+1};LANES.forEach(l=>CLIP[l.id]=S.g[l.id].slice(k*STEPS,k*STEPS+STEPS));render();msg((k+1)+"마디를 복사했습니다. 붙여넣을 마디의 ‘붙여넣기’ 버튼을 누르세요.");return}
  const kk=STEPS/S.res;let lost=0;const fit=()=>{lost=0;const v={};LANES.forEach(l=>{v[l.id]=(CLIP&&CLIP[l.id]||Array(STEPS).fill(0)).map((x,i)=>{if(x&&i%kk){lost++;return 0}return x})});return v};
  const note=()=>lost?" "+S.res+"비트 칸에 맞지 않는 음표 "+lost+"개는 빠졌습니다.":"";
- if(t.dataset.a=="pst"){const v=fit(),at=(k+1)*STEPS;LANES.forEach(l=>S.g[l.id].splice(at,0,...v[l.id]));S.m++;shiftRepForInsert(k+2);render();measureCountStatus(CLIP.n+"마디를 "+(k+2)+"번째에 붙여넣었습니다."+note());return}
+ if(t.dataset.a=="pst"){const v=fit(),at=(k+1)*STEPS,clipN=CLIP.n;LANES.forEach(l=>S.g[l.id].splice(at,0,...v[l.id]));S.m++;shiftRepForInsert(k+2);CLIP=null;render();measureCountStatus(clipN+"마디를 "+(k+2)+"번째에 붙여넣었습니다."+note());return}
  if(t.dataset.a=="add"){const at=(k+1)*STEPS;LANES.forEach(l=>S.g[l.id].splice(at,0,...Array(STEPS).fill(0)));S.m++;shiftRepForInsert(k+2);render();measureCountStatus((k+2)+"마디 자리에 빈 마디를 추가했습니다.");return}
  if(DELK!==k){DELK=k;clearTimeout(DELT);DELT=setTimeout(()=>{DELK=-1;render()},4000);render();msg((k+1)+"마디를 삭제하려면 4초 안에 '삭제 확인'을 한 번 더 누르세요. 음표도 함께 삭제됩니다.");return}
  clearTimeout(DELT);DELK=-1;
