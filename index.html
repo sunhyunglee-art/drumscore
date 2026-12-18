@@ -149,12 +149,12 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  .tr-main{display:flex;align-items:center;gap:calc(10px*var(--tp-m));width:100%}
  .tr-row{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));align-items:center;margin-top:calc(8px*var(--tp-m))}
  .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:.85rem}
- #play{flex:1 1 0;min-width:0;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:1rem;font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+ #play{flex:0 1 40%;min-width:0;min-height:calc(50.4px*var(--tp-m));padding:0 10px;font-size:1rem;font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
  body.is-playing #play{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--panel)!important}
- .bpm-box{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:calc(6px*var(--tp-m))}
+ .bpm-box{flex:0 1 40%;min-width:0;display:flex;align-items:flex-end;gap:calc(6px*var(--tp-m))}
  .bpm-box label{flex:1 1 auto;min-width:0;align-items:center;gap:0}
- .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:1rem;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
- #bpm{width:100%;min-width:0;text-align:center;font-size:1rem;font-weight:700}
+ .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(43.2px*var(--tp-m));padding:0;font-size:1rem;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ #bpm{width:100%;min-width:0;min-height:calc(39.6px*var(--tp-m));text-align:center;font-size:1rem;font-weight:700}
  .tr-more{margin-top:calc(4px*var(--tp-m))}
  .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:.88rem}
  .tr-more>summary::after,.sub-more>summary::after{content:"▾";margin-left:auto;font-size:1rem;transition:transform .15s}
@@ -169,7 +169,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  .sub>label{min-width:0}
  .sub select,.sub input{width:100%}
  .sub-more{display:block;grid-column:1/-1}
- .sub-more>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:.88rem;color:var(--mute)}
+ .sub-more>summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;list-style:none}
  .sub-more-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
  .sub-more-body>label:first-child{grid-column:1/-1}
  #saveb{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
@@ -201,7 +201,8 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  .sub-more-body{grid-template-columns:1fr}
  .tr-main{flex-direction:column;align-items:stretch;gap:8px}
  .bpm-box{justify-content:space-between}
- #play{width:100%;min-height:48px}
+ #play{width:80%;min-height:43.2px}
+ .bpm-box{width:80%}
  .tr-row{grid-template-columns:1fr;gap:6px;margin-top:8px}
  .tr-fields{grid-template-columns:1fr 1fr}
  .score-panel{margin-bottom:6px!important}
@@ -262,7 +263,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.1</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.4</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴의 “제목 · 저장 · 읽기”와 재생 메뉴의 “자동 상승 설정값”은 눌러서 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
