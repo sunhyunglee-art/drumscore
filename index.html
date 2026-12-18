@@ -87,7 +87,7 @@ body:not(.mode-edit) #score .beat-count{display:none}
 #score-tools{display:none}
 .help p{margin:0 0 8px;font-size:.88rem;color:var(--mute);line-height:1.6}.help ol{margin:4px 0 12px;padding-left:24px;font-size:.88rem;color:var(--mute);line-height:1.6}.help ol ol{margin:4px 0 0;padding-left:22px}.help li{margin:0 0 5px}.help b,.help h3{color:var(--ink)}
 .help h3{font-size:.95rem;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}.help h3:first-of-type{margin-top:4px}
-.msg{font-size:.85rem;color:var(--acc);min-height:1.3em;margin:6px 0 0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.msg{font-size:.85rem;line-height:1.5;color:var(--acc);min-height:1.3em;margin:6px 0 0;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 body.mode-play .edit-only:not(.play-keep){display:none!important}
 body.mode-help .score-panel,body.mode-help #sheet{display:none!important}
 @media print{.bar,.menu,.sub,button{display:none}.cell.q{border-left-color:transparent}#score .sub-line,#score .beat-count{display:none}}
@@ -110,51 +110,154 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .tr-status.run{color:var(--acc);font-weight:700}
 .tr-status:empty{display:none}
 @media print{.tempo-panel{display:none}}
+.tempo-panel{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.tempo-panel[hidden]{display:none}
+.tr-main,.tr-row{display:contents}
+.tr-more,.tr-status{flex:1 1 100%}
+.tr-more:has(#tr-fields[hidden]){display:none}
+.tr-more>summary{cursor:pointer;font-size:.85rem;color:var(--mute);padding:4px 0}
+.bpm-box{display:flex;align-items:flex-end;gap:6px}
+.bpm-step{padding:8px 12px;font-weight:700}
+.menu-btn .ti{display:none}
+.sub-more{flex:1 1 auto;min-width:0}
+.sub-more-body{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.sub-more>summary{display:none}
+.msg:empty{display:none}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 150px)}
+ html{-webkit-tap-highlight-color:transparent}
+ main,body.mode-play main{max-width:none;display:flex;flex-direction:column;padding:8px 8px calc(var(--bars) + 12px)}
+ input,select,textarea{font-size:16px;min-height:44px;border-radius:10px}
+ input[type=checkbox]{min-height:0;width:22px;height:22px;flex:none}
+ input[type=text]{min-width:0;width:100%}
+ input[type=number]{width:100%}
+ button:not(.cell){min-height:44px;padding:10px 14px;border-radius:10px}
+ label{font-size:.78rem}
+
+ /* 하단 탭바 */
+ .menu{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:0;flex-wrap:nowrap;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 14px rgba(0,0,0,.14)}
+ body .menu button.menu-btn{flex:1 1 0;min-width:0;min-height:58px;border:0!important;border-radius:0;background:transparent!important;color:var(--mute)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;font-size:.78rem;font-weight:700}
+ body .menu button.menu-btn.on{color:var(--acc)!important;box-shadow:inset 0 3px 0 var(--acc)}
+ .menu-btn .ti{display:block;font-size:1.35rem;line-height:1}
+
+ /* 하단 고정 재생 바 */
+ .tempo-panel{display:block;position:fixed;left:0;right:0;bottom:var(--navtot);z-index:35;margin:0;border-width:1px 0 0;border-radius:16px 16px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.14);max-height:58vh;overflow:auto;padding:10px 12px}
+ .tr-main{display:flex;align-items:center;gap:10px}
+ .tr-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-top:8px}
+ .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:44px;align-items:center}
+ #play{flex:1 1 auto;min-height:56px;font-size:1.2rem;font-weight:700;border-radius:14px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+ body.is-playing #play{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--panel)!important}
+ .bpm-box{flex:none;align-items:center;gap:6px}
+ .bpm-box label{align-items:center;gap:0;font-size:.66rem}
+ .bpm-step{width:48px;min-width:48px;padding:0;font-size:1.5rem;border-radius:14px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ #bpm{width:76px;text-align:center;font-size:22px;font-weight:700;padding:6px 4px}
+ .tr-more{margin-top:4px}
+ .tr-more>summary{min-height:40px;display:flex;align-items:center}
+ .tr-more>summary::after,.sub-more>summary::after{content:"▾";margin-left:auto;font-size:1rem;transition:transform .15s}
+ .tr-more[open]>summary::after,.sub-more[open]>summary::after{transform:rotate(180deg)}
+ .tr-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+ .tr-fields[hidden]{display:none}
+ .tr-fields input[type=number],.tr-fields select{width:100%}
+ .tr-status{margin:6px 0 0}
+
+ /* 편집 메뉴 */
+ .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;margin:0 0 8px;align-items:end}
+ .sub>label{min-width:0}
+ .sub select,.sub input{width:100%}
+ .sub-more{display:block;grid-column:1/-1}
+ .sub-more>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:.88rem;color:var(--mute)}
+ .sub-more-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+ .sub-more-body>label:first-child{grid-column:1/-1}
+ #saveb{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+
+ /* 상태창·악보 영역: 악보를 가능한 한 크게 */
+ .msg{margin:0 0 8px;padding:6px 10px;font-size:.8rem}
+ .score-panel{padding:8px;margin-bottom:8px!important}
+ #score,.paper{min-height:0}
+ .sheet{padding:8px;margin-bottom:8px}
+ .name{width:54px;font-size:.72rem}
+ .cnt{margin-left:54px}
+ .cell{width:max(var(--cw,30px),34px);height:42px}
+ .cnt span{width:max(var(--cw,30px),34px)}
+ .mhead button.mico{min-height:40px;padding:6px 10px;font-size:.82rem}
+ .msheet{padding:8px}
+ .help{margin-bottom:0}
+}
+@media (pointer:coarse) and (max-height:500px){
+ :root{--navtot:calc(46px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 70px)}
+ body .menu button.menu-btn{min-height:46px;flex-direction:row;gap:6px;font-size:.85rem}
+ .menu-btn .ti{font-size:1.1rem}
+ .tempo-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px}
+ .tr-main,.tr-row{display:contents}
+ #play{min-height:46px;flex:0 0 auto;min-width:130px}
+ .tr-row .tr-chk{min-height:46px}
+ .tr-more{flex:0 0 auto;margin:0}
+ .tr-more[open]{flex:1 1 100%}
+ .tr-more>summary{min-height:46px;gap:8px}
+ .tr-fields{grid-template-columns:repeat(4,1fr)}
+ .tr-status{display:none}
+ .msg{padding:4px 10px;margin-bottom:6px}
+}
+@media print{.menu{display:none}}
+
 </style></head><body class="hide-sub mode-play">
 <main>
 
-<nav class="menu" id="menu">
-<button type="button" class="menu-btn on" data-menu="practice" data-help="재생 모드에서 악보를 듣고 템포 연습을 합니다.">재생</button>
-<button type="button" class="menu-btn" data-menu="edit" data-help="악보를 만들고 수정하거나 저장합니다.">편집</button>
-<button type="button" class="menu-btn" data-menu="help" data-help="재생 메뉴와 편집 메뉴의 도움말을 확인합니다.">도움말</button>
+<nav class="menu" id="menu" aria-label="메인 메뉴">
+<button type="button" class="menu-btn on" data-menu="practice" data-help="재생 모드에서 악보를 듣고 템포 연습을 합니다."><span class="ti" aria-hidden="true">▶</span><span class="tl">재생</span></button>
+<button type="button" class="menu-btn" data-menu="edit" data-help="악보를 만들고 수정하거나 저장합니다."><span class="ti" aria-hidden="true">✎</span><span class="tl">편집</span></button>
+<button type="button" class="menu-btn" data-menu="help" data-help="재생 메뉴와 편집 메뉴의 도움말을 확인합니다."><span class="ti" aria-hidden="true">?</span><span class="tl">도움말</span></button>
 </nav>
 <section class="panel tempo-panel" id="tempo">
-<div class="tr-row">
+<div class="tr-main">
 <button id="play" data-help="재생을 시작하거나 멈춥니다.">▶ 시작</button>
-<label class="edit-only play-keep play-mode-ctrl" data-help="템포(BPM)를 조절합니다.">템포(BPM)<input type="number" id="bpm" min="40" max="240" value="100"></label>
+<div class="bpm-box">
+<button type="button" class="bpm-step" id="bpm-dn" aria-label="템포 내리기" data-help="템포를 1 내립니다. 누르고 있으면 계속 내려갑니다.">−</button>
+<label class="edit-only play-keep play-mode-ctrl" data-help="템포(BPM)를 조절합니다.">템포(BPM)<input type="number" id="bpm" min="40" max="240" value="100" inputmode="numeric"></label>
+<button type="button" class="bpm-step" id="bpm-up" aria-label="템포 올리기" data-help="템포를 1 올립니다. 누르고 있으면 계속 올라갑니다.">＋</button>
+</div>
+</div>
+<div class="tr-row">
 <label class="edit-only play-keep play-mode-ctrl" data-help="표시방식을 선택합니다. 한 줄에 들어갈 마디 수는 화면 너비에 따라 자동으로 조절됩니다.">표시방식<select id="playview"><option value="1">1줄보기</option><option value="2">2줄보기</option></select></label>
 <label class="tr-chk" data-help="반복할 때마다 템포를 자동으로 올리는 연습을 설정합니다."><input type="checkbox" id="tr-on"> BPM 자동 상승</label>
-
 </div>
+<details class="tr-more" id="tr-more" open>
+<summary data-help="BPM 자동 상승의 시작·목표 템포와 상승 폭 설정을 펼치거나 접습니다.">자동 상승 설정값</summary>
 <div class="tr-fields" id="tr-fields" hidden>
-<label data-help="템포 상승 연습의 시작 BPM입니다.">시작 BPM<input type="number" id="tr-from" min="40" max="240" value="60"></label>
-<label data-help="템포 상승 연습의 목표 BPM입니다.">목표 BPM<input type="number" id="tr-to" min="40" max="240" value="100"></label>
-<label data-help="템포를 올릴 때마다 증가하는 BPM 폭입니다.">올리는 폭(BPM)<input type="number" id="tr-step" min="1" max="40" value="5"></label>
-<label data-help="몇 번 반복한 뒤 템포를 올릴지 정합니다.">몇 번 반복마다<input type="number" id="tr-reps" min="1" max="32" value="4"></label>
+<label data-help="템포 상승 연습의 시작 BPM입니다.">시작 BPM<input type="number" id="tr-from" min="40" max="240" value="60" inputmode="numeric"></label>
+<label data-help="템포 상승 연습의 목표 BPM입니다.">목표 BPM<input type="number" id="tr-to" min="40" max="240" value="100" inputmode="numeric"></label>
+<label data-help="템포를 올릴 때마다 증가하는 BPM 폭입니다.">올리는 폭(BPM)<input type="number" id="tr-step" min="1" max="40" value="5" inputmode="numeric"></label>
+<label data-help="몇 번 반복한 뒤 템포를 올릴지 정합니다.">몇 번 반복마다<input type="number" id="tr-reps" min="1" max="32" value="4" inputmode="numeric"></label>
 <label data-help="목표 템포에 도달한 뒤 계속 재생하거나 멈춥니다.">목표 도달 후<select id="tr-end"><option value="keep">목표 템포로 계속</option><option value="stop">자동 정지</option></select></label>
 <label class="tr-chk" data-help="템포 상승 연습 중 메트로놈 클릭음을 켜거나 끕니다."><input type="checkbox" id="tr-click" checked> 메트로놈 소리</label>
 <label class="tr-chk" data-help="재생 전에 4박 카운트인을 합니다."><input type="checkbox" id="tr-cin" checked> 시작 전 4박 카운트</label>
 </div>
+</details>
 <p class="tr-status" id="tr-status"></p>
 </section>
 <div class="sub" id="sub-edit" hidden>
-<label class="edit-only" data-help="악보 제목을 입력합니다.">악보 제목<input type="text" id="title" value="새악보"></label>
 <label class="edit-only" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다.">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid" selected>격자 방식</option></select></label>
 <label class="edit-only" data-help="한 박을 4·8·16 단위로 나누는 설정입니다.">박자 쪼갬<select id="res"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option></select></label>
+<details class="sub-more" id="sub-more" open>
+<summary data-help="악보 제목, 저장, 읽기 메뉴를 펼치거나 접습니다.">제목 · 저장 · 읽기</summary>
+<div class="sub-more-body">
+<label class="edit-only" data-help="악보 제목을 입력합니다.">악보 제목<input type="text" id="title" value="새악보"></label>
 <label id="savel" data-help="HTML 악보는 다시 불러와 편집할 수 있고, PDF는 인쇄·공유용이라 불러올 수 없습니다.">저장 방식<select id="savem"><option value="html">HTML 악보</option><option value="pdf">PDF 저장</option></select></label>
 <button id="saveb" data-help="선택한 형식으로 악보를 저장합니다. 수정할 악보는 HTML 악보로 저장하세요.">저장</button>
 <button type="button" class="edit-only" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button><input type="file" id="import-html-file" accept=".html,.htm,text/html" hidden>
 <button id="htmlb" hidden>HTML 저장</button><button id="pdfb" hidden>PDF 저장</button>
-
+</div>
+</details>
 </div>
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
 <section class="panel help" id="help-panel" hidden><h2>도움말</h2>
+<p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴의 “제목 · 저장 · 읽기”와 재생 메뉴의 “자동 상승 설정값”은 눌러서 펼치거나 접을 수 있습니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
 <li><b>시작</b>: 연주를 시작하거나 멈춥니다.</li>
-<li><b>템포</b>: 원하는 재생 속도를 설정합니다.</li>
+<li><b>템포</b>: 원하는 재생 속도를 설정합니다. 숫자를 직접 입력하거나 − / ＋ 버튼으로 1씩 조절하며, 버튼을 누르고 있으면 계속 바뀝니다.</li>
 <li><b>표시방식</b>: 1줄보기 또는 2줄보기를 선택합니다. 한 줄에 표시되는 마디 수는 악보 영역 너비에 따라 최대 4마디까지 자동 조절됩니다.</li>
 <li><b>BPM 자동 상승</b>: 시작 템포, 목표 템포, 상승 폭, 상승 간격을 설정해 반복 연습 중 템포를 단계적으로 높입니다. 메트로놈 소리와 시작 전 4박 카운트인도 켜고 끌 수 있습니다.</li>
 </ol>
@@ -1159,6 +1262,56 @@ document.addEventListener("click",e=>{
  const item=e.target.closest("[data-help]");if(!item)return;
  addHelpDescription(item.dataset.help);
 },true);
+const MQ_MOBILE="(max-width:760px),(pointer:coarse) and (max-height:500px)";
+function bpmStep(d){
+ const el=$("bpm");
+ if(!el||TR.run)return;
+ const v=Math.min(240,Math.max(40,(parseInt(el.value,10)||S.bpm||100)+d));
+ el.value=v;
+ el.dispatchEvent(new Event("input",{bubbles:true}));
+ el.dispatchEvent(new Event("change",{bubbles:true}));
+}
+function holdRepeat(btn,d){
+ if(!btn)return;
+ let t1=null,t2=null;
+ const stop=()=>{clearTimeout(t1);clearInterval(t2);t1=t2=null};
+ btn.addEventListener("pointerdown",e=>{e.preventDefault();stop();bpmStep(d);t1=setTimeout(()=>{t2=setInterval(()=>bpmStep(d),70)},420)});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,stop));
+ btn.addEventListener("contextmenu",e=>e.preventDefault());
+ btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bpmStep(d)}});
+}
+holdRepeat($("bpm-dn"),-1);
+holdRepeat($("bpm-up"),1);
+function isMobileLayout(){try{return window.matchMedia(MQ_MOBILE).matches}catch(e){return false}}
+function fitBars(){
+ const root=document.documentElement;
+ if(!isMobileLayout()){root.style.removeProperty("--navtot");root.style.removeProperty("--bars");return}
+ const m=$("menu"),t=$("tempo");
+ const nh=m?m.offsetHeight:0,th=(t&&!t.hidden)?t.offsetHeight:0;
+ root.style.setProperty("--navtot",nh+"px");
+ root.style.setProperty("--bars",(nh+th)+"px");
+}
+function applyDeviceLayout(){
+ const mob=isMobileLayout();
+ ["tr-more","sub-more"].forEach(id=>{const e=$(id);if(e)e.open=!mob});
+ fitBars();
+}
+applyDeviceLayout();
+try{
+ const mql=window.matchMedia(MQ_MOBILE);
+ if(mql.addEventListener)mql.addEventListener("change",applyDeviceLayout);else if(mql.addListener)mql.addListener(applyDeviceLayout);
+}catch(e){}
+window.addEventListener("resize",fitBars);
+window.addEventListener("orientationchange",()=>setTimeout(fitBars,200));
+try{
+ if(window.ResizeObserver){
+  const ro=new ResizeObserver(fitBars);
+  if($("menu"))ro.observe($("menu"));
+  if($("tempo"))ro.observe($("tempo"));
+ }
+}catch(e){}
+$("play").addEventListener("click",()=>{if(isMobileLayout()){const d=$("tr-more");if(d)d.open=false}});
+$("tr-on").addEventListener("change",()=>{if(isMobileLayout()&&$("tr-on").checked){const d=$("tr-more");if(d)d.open=true}});
 (function initApp(){
  try{
   if(window.INIT&&typeof window.INIT==="object"){
