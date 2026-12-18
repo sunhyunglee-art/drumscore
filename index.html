@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>새악보</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){show("오류: "+e.message+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>새악보</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><script>(function(){function show(m){var d=document.getElementById("errbar");if(!d){d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+=m+"\n"}window.addEventListener("error",function(e){if(String(e.message||"").indexOf("ResizeObserver loop")===0)return;show("오류: "+e.message+(e.lineno?" ("+e.lineno+"줄)":""))});window.addEventListener("unhandledrejection",function(e){show("오류: "+(e.reason&&e.reason.message||e.reason))})})()</script>
 <style id="appcss">
 :root{--bg:#e8edf1;--panel:#fff;--ink:#1c2b3a;--mute:#6a7a89;--line:#c4ced8;--beat:#8d9cab;--on:#1c2b3a;--acc:#c0432b;--play:#f3c14a55;--play-blue:#2563eb;--play-blue-border:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16212c;--panel:#1f2d3b;--ink:#e6edf3;--mute:#93a3b3;--line:#35465a;--beat:#5d7186;--on:#e6edf3;--acc:#ff7b5c;--play:#f3c14a40;--play-blue:#3b82f6;--play-blue-border:#2563eb}}
@@ -125,7 +125,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .msg:empty{display:none}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
  /* --tp-scale: 재생 메뉴 글자 배율(0.5 = 현재의 50%). --tp-m: 버튼·입력칸 높이 배율 */
- :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 110px);--tp-scale:.5;--tp-m:.8;--sidew:calc(210px + env(safe-area-inset-right,0px))}
+ :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 110px);--tp-scale:1;--tp-m:.8;--sidew:calc(210px + env(safe-area-inset-right,0px))}
  html{-webkit-tap-highlight-color:transparent}
  main,body.mode-play main{max-width:none;display:flex;flex-direction:column;padding:8px 8px calc(var(--bars) + 12px)}
  input,select,textarea{font-size:16px;min-height:44px;border-radius:10px}
@@ -136,33 +136,33 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  label{font-size:.78rem}
 
  /* 메뉴(탭) */
- .menu{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;gap:0;flex-wrap:nowrap;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 14px rgba(0,0,0,.14)}
+ .menu{position:fixed!important;left:0;right:0;bottom:0;z-index:1000;display:flex!important;visibility:visible!important;opacity:1!important;margin:0;gap:0;flex-wrap:nowrap;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 14px rgba(0,0,0,.14)}
  body .menu button.menu-btn{flex:1 1 0;min-width:0;min-height:58px;border:0!important;border-radius:0;background:transparent!important;color:var(--mute)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;font-size:.78rem;font-weight:700}
  body .menu button.menu-btn.on{color:var(--acc)!important;box-shadow:inset 0 3px 0 var(--acc)}
  .menu-btn .ti{display:block;font-size:1.35rem;line-height:1}
 
  /* 재생 메뉴(고정 패널) - 글자는 --tp-scale 배율로 축소 */
- .tempo-panel{display:block;position:fixed;left:0;right:0;bottom:var(--navtot);z-index:35;margin:0;border-width:1px 0 0;border-radius:14px 14px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.14);max-height:58vh;overflow:auto;padding:8px 12px}
- .tempo-panel label{font-size:max(8px,calc(10.5px*var(--tp-scale)))}
+ .tempo-panel{display:block;position:fixed;left:0;right:0;bottom:var(--navtot);z-index:900;margin:0;border-width:1px 0 0;border-radius:14px 14px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.14);max-height:58vh;overflow:auto;padding:8px 12px}
+ .tempo-panel label{font-size:.78rem}
  .tempo-panel input,.tempo-panel select{font-size:max(8px,calc(16px*var(--tp-scale)));min-height:calc(44px*var(--tp-m));padding:2px 8px}
  .tempo-panel input[type=checkbox]{min-height:0;width:calc(22px*var(--tp-m));height:calc(22px*var(--tp-m));padding:0}
- .tr-main{display:flex;align-items:center;gap:calc(10px*var(--tp-m))}
+ .tr-main{display:flex;align-items:center;gap:calc(10px*var(--tp-m));width:100%}
  .tr-row{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));align-items:center;margin-top:calc(8px*var(--tp-m))}
- .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
- #play{flex:1 1 auto;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:max(8px,calc(19.2px*var(--tp-scale)));font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+ .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:.85rem}
+ #play{flex:1 1 0;min-width:0;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:1rem;font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
  body.is-playing #play{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--panel)!important}
- .bpm-box{flex:none;align-items:center;gap:calc(6px*var(--tp-m))}
- .bpm-box label{align-items:center;gap:0}
- .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:max(8px,calc(24px*var(--tp-scale)));border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
- #bpm{width:calc(76px*var(--tp-m));text-align:center;font-size:max(8px,calc(22px*var(--tp-scale)));font-weight:700}
+ .bpm-box{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:calc(6px*var(--tp-m))}
+ .bpm-box label{flex:1 1 auto;min-width:0;align-items:center;gap:0}
+ .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:1rem;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ #bpm{width:100%;min-width:0;text-align:center;font-size:1rem;font-weight:700}
  .tr-more{margin-top:calc(4px*var(--tp-m))}
- .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
+ .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:.88rem}
  .tr-more>summary::after,.sub-more>summary::after{content:"▾";margin-left:auto;font-size:1rem;transition:transform .15s}
  .tr-more[open]>summary::after,.sub-more[open]>summary::after{transform:rotate(180deg)}
  .tr-fields{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));margin-top:6px}
  .tr-fields[hidden]{display:none}
  .tr-fields input[type=number],.tr-fields select{width:100%}
- .tr-status{margin:6px 0 0;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
+ .tr-status{margin:6px 0 0;font-size:.8rem}
 
  /* 편집 메뉴 */
  .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;margin:0 0 8px;align-items:end}
@@ -201,7 +201,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
  .sub-more-body{grid-template-columns:1fr}
  .tr-main{flex-direction:column;align-items:stretch;gap:8px}
  .bpm-box{justify-content:space-between}
- #play{min-height:48px}
+ #play{width:100%;min-height:48px}
  .tr-row{grid-template-columns:1fr;gap:6px;margin-top:8px}
  .tr-fields{grid-template-columns:1fr 1fr}
  .score-panel{margin-bottom:6px!important}
@@ -222,7 +222,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <button id="play" data-help="재생을 시작하거나 멈춥니다.">▶ 시작</button>
 <div class="bpm-box">
 <button type="button" class="bpm-step" id="bpm-dn" aria-label="템포 내리기" data-help="템포를 1 내립니다. 누르고 있으면 계속 내려갑니다.">−</button>
-<label class="edit-only play-keep play-mode-ctrl" data-help="템포(BPM)를 조절합니다.">템포(BPM)<input type="number" id="bpm" min="40" max="240" value="100" inputmode="numeric"></label>
+<label class="edit-only play-keep play-mode-ctrl" data-help="BPM을 조절합니다.">BPM<input type="number" id="bpm" min="40" max="240" value="100" inputmode="numeric"></label>
 <button type="button" class="bpm-step" id="bpm-up" aria-label="템포 올리기" data-help="템포를 1 올립니다. 누르고 있으면 계속 올라갑니다.">＋</button>
 </div>
 </div>
@@ -230,39 +230,39 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <label class="edit-only play-keep play-mode-ctrl" data-help="표시방식을 선택합니다. 한 줄에 들어갈 마디 수는 화면 너비에 따라 자동으로 조절됩니다.">표시방식<select id="playview"><option value="1">1줄보기</option><option value="2">2줄보기</option></select></label>
 <label class="tr-chk" data-help="반복할 때마다 템포를 자동으로 올리는 연습을 설정합니다."><input type="checkbox" id="tr-on"> BPM 자동 상승</label>
 </div>
-<details class="tr-more" id="tr-more" open>
+<details class="tr-more" id="tr-more" open="">
 <summary data-help="BPM 자동 상승의 시작·목표 템포와 상승 폭 설정을 펼치거나 접습니다.">자동 상승 설정값</summary>
-<div class="tr-fields" id="tr-fields" hidden>
+<div class="tr-fields" id="tr-fields" hidden="">
 <label data-help="템포 상승 연습의 시작 BPM입니다.">시작 BPM<input type="number" id="tr-from" min="40" max="240" value="60" inputmode="numeric"></label>
 <label data-help="템포 상승 연습의 목표 BPM입니다.">목표 BPM<input type="number" id="tr-to" min="40" max="240" value="100" inputmode="numeric"></label>
 <label data-help="템포를 올릴 때마다 증가하는 BPM 폭입니다.">올리는 폭(BPM)<input type="number" id="tr-step" min="1" max="40" value="5" inputmode="numeric"></label>
 <label data-help="몇 번 반복한 뒤 템포를 올릴지 정합니다.">몇 번 반복마다<input type="number" id="tr-reps" min="1" max="32" value="4" inputmode="numeric"></label>
 <label data-help="목표 템포에 도달한 뒤 계속 재생하거나 멈춥니다.">목표 도달 후<select id="tr-end"><option value="keep">목표 템포로 계속</option><option value="stop">자동 정지</option></select></label>
-<label class="tr-chk" data-help="템포 상승 연습 중 메트로놈 클릭음을 켜거나 끕니다."><input type="checkbox" id="tr-click" checked> 메트로놈 소리</label>
-<label class="tr-chk" data-help="재생 전에 4박 카운트인을 합니다."><input type="checkbox" id="tr-cin" checked> 시작 전 4박 카운트</label>
+<label class="tr-chk" data-help="템포 상승 연습 중 메트로놈 클릭음을 켜거나 끕니다."><input type="checkbox" id="tr-click" checked=""> 메트로놈 소리</label>
+<label class="tr-chk" data-help="재생 전에 4박 카운트인을 합니다."><input type="checkbox" id="tr-cin" checked=""> 시작 전 4박 카운트</label>
 </div>
 </details>
 <p class="tr-status" id="tr-status"></p>
 </section>
-<div class="sub" id="sub-edit" hidden>
-<label class="edit-only" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다.">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid" selected>격자 방식</option></select></label>
+<div class="sub" id="sub-edit" hidden="">
+<label class="edit-only" data-help="격자 입력과 표준 악보 입력 방식을 선택합니다.">편집 방식<select id="mode"><option value="score">악보 방식</option><option value="grid" selected="">격자 방식</option></select></label>
 <label class="edit-only" data-help="한 박을 4·8·16 단위로 나누는 설정입니다.">박자 쪼갬<select id="res"><option value="4">4비트</option><option value="8">8비트</option><option value="16" selected="">16비트</option></select></label>
-<details class="sub-more" id="sub-more" open>
+<details class="sub-more" id="sub-more" open="">
 <summary data-help="악보 제목, 저장, 읽기 메뉴를 펼치거나 접습니다.">제목 · 저장 · 읽기</summary>
 <div class="sub-more-body">
 <label class="edit-only" data-help="악보 제목을 입력합니다.">악보 제목<input type="text" id="title" value="새악보"></label>
 <label id="savel" data-help="HTML 악보는 다시 불러와 편집할 수 있고, PDF는 인쇄·공유용이라 불러올 수 없습니다.">저장 방식<select id="savem"><option value="html">HTML 악보</option><option value="pdf">PDF 저장</option></select></label>
 <label id="appl" class="edit-only" style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)" data-help="체크하면 저장한 HTML 파일 안에 웹앱 전체가 들어가, 파일만 열어도 재생·편집이 가능합니다(파일 크기가 커집니다). 체크하지 않으면 악보 그림과 데이터만 저장합니다."><input type="checkbox" id="saveapp" style="min-width:0;width:auto;padding:0"> 웹앱 포함</label>
 <button id="saveb" data-help="선택한 형식으로 악보를 저장합니다. 수정할 악보는 HTML 악보로 저장하세요.">저장</button>
-<button type="button" class="edit-only" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button><input type="file" id="import-html-file" accept=".html,.htm,text/html" hidden>
-<button id="htmlb" hidden>HTML 저장</button><button id="pdfb" hidden>PDF 저장</button>
+<button type="button" class="edit-only" id="import-html-btn" data-help="저장한 HTML 악보(.html, .htm)를 불러와 편집합니다. PDF는 불러올 수 없습니다.">읽기</button><input type="file" id="import-html-file" accept=".html,.htm,text/html" hidden="">
+<button id="htmlb" hidden="">HTML 저장</button><button id="pdfb" hidden="">PDF 저장</button>
 </div>
 </details>
 </div>
 <p class="msg" id="msg"></p>
 <div class="edit-only" id="sheet"></div>
 <section class="panel score-panel" style="margin-bottom:12px"><h2>표준 드럼 악보</h2><div class="paper"><div id="score"></div><div class="edit-only" id="score-tools"></div></div></section>
-<section class="panel help" id="help-panel" hidden><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.0</span></h2>
+<section class="panel help" id="help-panel" hidden=""><h2>도움말 <span style="font-size:.75rem;font-weight:500;color:var(--mute);margin-left:6px">V 1.1</span></h2>
 <p><b>휴대폰에서는</b> 메뉴(재생·편집·도움말)가 화면 맨 아래에 있고, 재생 메뉴의 시작·템포 조절도 아래에 고정되어 악보를 최대한 크게 볼 수 있습니다. 편집 메뉴의 “제목 · 저장 · 읽기”와 재생 메뉴의 “자동 상승 설정값”은 눌러서 펼치거나 접을 수 있습니다. 휴대폰을 가로로 눕히면 메뉴가 화면 오른쪽에 표시되고 악보는 왼쪽에 크게 보입니다.</p>
 <h3>1. 재생 메뉴</h3>
 <ol>
@@ -297,7 +297,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 <li><b>읽기</b>: 저장한 HTML 악보(.html, .htm)를 불러와 이어서 편집합니다. PDF 파일은 불러올 수 없습니다.</li>
 <li><b>마디 편집</b>: 각 마디 위 버튼으로 R/L 표시, 복사, 붙여넣기, +마디, 삭제, 반복을 지정합니다. 복사·붙여넣기·+마디 버튼을 선택하면 선택 표시가 나타납니다.
  <ol>
-  <li><b>R/L</b>: 기본 운지는 1e&a 순서의 RLRL입니다. 음표가 생략된 칸에는 운지를 표시하지 않습니다. 하이햇은 R, 하이햇과 스네어를 함께 치면 하이햇 R·스네어 L, 스몰탐·미들탐·플로어탐은 각각 R·L·R로 표시합니다. 운지 편집은 음표가 있는 자리에서만 가능하며 클릭할 때 R → L → 삭제 순서로 바뀝니다.</li>
+  <li><b>R/L</b>: 기본 운지는 1e&amp;a 순서의 RLRL입니다. 음표가 생략된 칸에는 운지를 표시하지 않습니다. 하이햇은 R, 하이햇과 스네어를 함께 치면 하이햇 R·스네어 L, 스몰탐·미들탐·플로어탐은 각각 R·L·R로 표시합니다. 운지 편집은 음표가 있는 자리에서만 가능하며 클릭할 때 R → L → 삭제 순서로 바뀝니다.</li>
   <li><b>복사</b>: 선택한 마디를 복사합니다.</li>
   <li><b>붙여넣기</b>: 복사한 마디를 원하는 마디 뒤에 붙여넣습니다. 복사한 뒤 활성화됩니다.</li>
   <li><b>+마디</b>: 선택한 마디 뒤에 빈 마디를 추가합니다. 악보는 최대 32마디까지 만들 수 있습니다.</li>
@@ -309,7 +309,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 </section>
 
 </main>
-<script>window.INIT={"title":"새악보","bpm":100,"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0};</script><script id="app">
+<script>window.INIT={"title":"새악보","bpm":100,"tr":{"on":false,"from":60,"to":100,"step":5,"reps":4,"end":"keep","click":true,"cin":true},"m":1,"res":16,"g":{"cr":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"rb":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hh":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"oh":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"hf":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t1":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"t2":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sn":[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],"ft":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"kd":[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]},"ls":1,"le":0,"rep":[],"playView":4,"displayLines":2,"stickMeasures":[],"stickHands":{"cr":["","","","","","","","","","","","","","","",""],"rd":["","","","","","","","","","","","","","","",""],"rb":["","","","","","","","","","","","","","","",""],"hh":["","","","","","","","","","","","","","","",""],"oh":["","","","","","","","","","","","","","","",""],"hf":["","","","","","","","","","","","","","","",""],"t1":["","","","","","","","","","","","","","","",""],"t2":["","","","","","","","","","","","","","","",""],"sn":["","","","","","","","","","","","","","","",""],"ft":["","","","","","","","","","","","","","","",""],"kd":["","","","","","","","","","","","","","","",""]},"lastSelected":["","","","","","","","","","","","","","","",""]}</script><script id="app">
 const APP_SNAP="<!DOCTYPE html>"+document.documentElement.outerHTML;
 const BODY0=(()=>{let h="";for(const n of document.body.childNodes){if(n.id==="app")break;if(n.nodeType==1&&n.tagName!=="SCRIPT")h+=n.outerHTML;else if(n.nodeType==3)h+=n.textContent}return h})();
 const LANES=[
@@ -1298,13 +1298,24 @@ function holdRepeat(btn,d){
 holdRepeat($("bpm-dn"),-1);
 holdRepeat($("bpm-up"),1);
 function isMobileLayout(){try{return window.matchMedia(MQ_MOBILE).matches}catch(e){return false}}
+let FIT_BARS_FRAME=0,FIT_BARS_LAST="";
 function fitBars(){
- const root=document.documentElement;
- if(!isMobileLayout()){root.style.removeProperty("--navtot");root.style.removeProperty("--bars");return}
- const m=$("menu"),t=$("tempo");
- const nh=m?m.offsetHeight:0,th=(t&&!t.hidden)?t.offsetHeight:0;
- root.style.setProperty("--navtot",nh+"px");
- root.style.setProperty("--bars",(nh+th)+"px");
+ if(FIT_BARS_FRAME)return;
+ FIT_BARS_FRAME=requestAnimationFrame(()=>{
+  FIT_BARS_FRAME=0;
+  const root=document.documentElement;
+  if(!isMobileLayout()){
+   if(FIT_BARS_LAST!=="desktop"){FIT_BARS_LAST="desktop";root.style.removeProperty("--navtot");root.style.removeProperty("--bars")}
+   return;
+  }
+  const m=$("menu"),t=$("tempo");
+  const nh=m?m.offsetHeight:0,th=(t&&!t.hidden)?t.offsetHeight:0;
+  const key=nh+"|"+(nh+th);
+  if(key===FIT_BARS_LAST)return;
+  FIT_BARS_LAST=key;
+  root.style.setProperty("--navtot",nh+"px");
+  root.style.setProperty("--bars",(nh+th)+"px");
+ });
 }
 function applyDeviceLayout(){
  const mob=isMobileLayout();
