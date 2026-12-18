@@ -125,7 +125,7 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 .msg:empty{display:none}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
  /* --tp-scale: 재생 메뉴 글자 배율(0.5 = 현재의 50%). --tp-m: 버튼·입력칸 높이 배율 */
- :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 110px);--tp-scale:.5;--tp-m:.8;--sidew:calc(210px + env(safe-area-inset-right,0px))}
+ :root{--navtot:calc(58px + env(safe-area-inset-bottom,0px));--bars:calc(var(--navtot) + 110px);--tp-scale:1;--tp-m:.8;--sidew:calc(210px + env(safe-area-inset-right,0px))}
  html{-webkit-tap-highlight-color:transparent}
  main,body.mode-play main{max-width:none;display:flex;flex-direction:column;padding:8px 8px calc(var(--bars) + 12px)}
  input,select,textarea{font-size:16px;min-height:44px;border-radius:10px}
@@ -143,26 +143,26 @@ body .menu button.menu-btn.on{background:var(--acc);border-color:var(--acc);colo
 
  /* 재생 메뉴(고정 패널) - 글자는 --tp-scale 배율로 축소 */
  .tempo-panel{display:block;position:fixed;left:0;right:0;bottom:var(--navtot);z-index:35;margin:0;border-width:1px 0 0;border-radius:14px 14px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.14);max-height:58vh;overflow:auto;padding:8px 12px}
- .tempo-panel label{font-size:max(8px,calc(10.5px*var(--tp-scale)))}
- .tempo-panel input,.tempo-panel select{font-size:max(8px,calc(16px*var(--tp-scale)));min-height:calc(44px*var(--tp-m));padding:2px 8px}
+ .tempo-panel label{font-size:.78rem}
+ .tempo-panel input,.tempo-panel select{font-size:16px;min-height:calc(44px*var(--tp-m));padding:2px 8px}
  .tempo-panel input[type=checkbox]{min-height:0;width:calc(22px*var(--tp-m));height:calc(22px*var(--tp-m));padding:0}
  .tr-main{display:flex;align-items:center;gap:calc(10px*var(--tp-m))}
  .tr-row{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));align-items:center;margin-top:calc(8px*var(--tp-m))}
- .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
- #play{flex:1 1 auto;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:max(8px,calc(19.2px*var(--tp-scale)));font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+ .tr-row .tr-chk,.tr-fields .tr-chk{padding-bottom:0;min-height:calc(44px*var(--tp-m));align-items:center;font-size:.78rem}
+ #play{flex:1 1 auto;min-height:calc(56px*var(--tp-m));padding:0 10px;font-size:16px;font-weight:700;border-radius:12px;background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
  body.is-playing #play{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--panel)!important}
  .bpm-box{flex:none;align-items:center;gap:calc(6px*var(--tp-m))}
  .bpm-box label{align-items:center;gap:0}
- .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:max(8px,calc(24px*var(--tp-scale)));border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
- #bpm{width:calc(76px*var(--tp-m));text-align:center;font-size:max(8px,calc(22px*var(--tp-scale)));font-weight:700}
+ .tempo-panel button.bpm-step{width:calc(48px*var(--tp-m));min-width:calc(48px*var(--tp-m));min-height:calc(48px*var(--tp-m));padding:0;font-size:16px;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+ #bpm{width:calc(76px*var(--tp-m));text-align:center;font-size:16px;font-weight:700}
  .tr-more{margin-top:calc(4px*var(--tp-m))}
- .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
+ .tr-more>summary{min-height:calc(40px*var(--tp-m));display:flex;align-items:center;font-size:.88rem;font-weight:700}
  .tr-more>summary::after,.sub-more>summary::after{content:"▾";margin-left:auto;font-size:1rem;transition:transform .15s}
  .tr-more[open]>summary::after,.sub-more[open]>summary::after{transform:rotate(180deg)}
  .tr-fields{display:grid;grid-template-columns:1fr 1fr;gap:calc(10px*var(--tp-m));margin-top:6px}
  .tr-fields[hidden]{display:none}
  .tr-fields input[type=number],.tr-fields select{width:100%}
- .tr-status{margin:6px 0 0;font-size:max(8px,calc(13.6px*var(--tp-scale)))}
+ .tr-status{margin:6px 0 0;font-size:.85rem}
 
  /* 편집 메뉴 */
  .sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;margin:0 0 8px;align-items:end}
