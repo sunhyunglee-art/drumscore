@@ -1375,4 +1375,14 @@ $("tr-on").addEventListener("change",()=>{if(isMobileLayout()&&$("tr-on").checke
   msg("화면 표시 오류: "+(err2&&(err2.message||err2)));
  }
 })();
-</script></body></html>
+</script><style>html,body{overscroll-behavior:none!important}body{touch-action:manipulation}</style>
+<script>
+(function(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("sticknbeatAutosave")||"null");
+  if(saved&&saved.g&&saved.m){S=saved;if(document.getElementById("title"))document.getElementById("title").value=S.title||"새악보";if(typeof render==="function")render();if(typeof score==="function")score()}
+ }catch(e){}
+ setInterval(()=>{try{localStorage.setItem("sticknbeatAutosave",JSON.stringify(S))}catch(e){}},1000);
+})();
+</script>
+</body></html>
