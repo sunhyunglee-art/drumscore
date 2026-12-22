@@ -1385,4 +1385,16 @@ $("tr-on").addEventListener("change",()=>{if(isMobileLayout()&&$("tr-on").checke
  setInterval(()=>{try{localStorage.setItem("sticknbeatAutosave",JSON.stringify(S))}catch(e){}},1000);
 })();
 </script>
+<script>
+(function(){
+ let suppressUntil=0;
+ document.addEventListener("pointerdown",e=>{
+  if(!e.target.closest(".cell"))return;
+  setTimeout(()=>{suppressUntil=Date.now()+900},600);
+ },true);
+ document.addEventListener("click",e=>{
+  if(Date.now()<suppressUntil){e.stopImmediatePropagation();e.preventDefault();suppressUntil=0}
+ },true);
+})();
+</script>
 </body></html>
